@@ -38,10 +38,6 @@
 - DE XML parsing preserves precision-sensitive decimal values as strings until reverse mappers convert them to `big.js`.
 - Local validation is planned so errors can be found before sending a DE to SIFEN.
 
-## ADRs
-
-Context-specific ADRs live in `packages/api/docs/adr/`.
-
 ## Organizational Notes
 
 This package is part of the `@anchorsoft` monorepo. To find additional context files and documentation, see the `docs/` directory at the monorepo root, the AGENTS.md file and the CONTEXT-MAP.md file.
