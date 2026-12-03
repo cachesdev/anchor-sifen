@@ -12,7 +12,9 @@ import {
   descripcionTipoDocumentoResponsableDE,
   descripcionTipoImpuestoAfectado,
   descripcionTipoObligacion,
-  descripcionTipoTransaccion
+  descripcionTipoTransaccion,
+  tipoDocumentoReceptor,
+  tipoDocumentoResponsableDE
 } from '../../sifen/types/enums';
 import type { GActEco, GDatRec, GEmis, GOblAfe, GOpeCom, GRespDE } from '../../sifen/types/raw/d';
 import { asLiteral } from '../../sifen/types/union';
@@ -21,7 +23,7 @@ import { descripcionCodigoDepartamento } from '../../gen/departamentos';
 import { descripcionCodigoDistrito } from '../../gen/distritos';
 import { codigoMoneda } from '../../gen/monedas';
 import { descripcionCodigoPais } from '../../gen/paises';
-import { optionalBigToFixed, optionalMapper } from './helpers';
+import { descripcionOtro, optionalBigToFixed, optionalMapper } from './helpers';
 import { extraerRuc } from '../ruc';
 
 export function mapObligacionAfectadaToRaw(data: ObligacionesAfectadas): GOblAfe {
@@ -66,7 +68,11 @@ export function mapResponsableDEToRaw(data: ResponsableDE): GRespDE {
   const tipoDocumentoIdentidadResponsableDE = asLiteral(data.tipoDocumentoIdentidadResponsableDE);
   return {
     iTipIDRespDE: tipoDocumentoIdentidadResponsableDE,
-    dDTipIDRespDE: descripcionTipoDocumentoResponsableDE[tipoDocumentoIdentidadResponsableDE],
+    dDTipIDRespDE: descripcionOtro(
+      tipoDocumentoIdentidadResponsableDE === tipoDocumentoResponsableDE.Otro,
+      data.descripcionTipoDocumentoIdentidadResponsableDE,
+      descripcionTipoDocumentoResponsableDE[tipoDocumentoIdentidadResponsableDE]
+    ),
     dNumIDRespDE: data.numeroDocumentoIdentidadResponsableDE,
     dNomRespDE: data.nombreResponsableDE,
     dCarRespDE: data.cargoResponsableDE
@@ -122,19 +128,23 @@ export function mapReceptorToRaw(data: Receptor): GDatRec {
     iTipIDRec: tipoDocumentoIdentidadReceptor,
     dDTipIDRec:
       tipoDocumentoIdentidadReceptor !== undefined
-        ? descripcionTipoDocumentoReceptor[tipoDocumentoIdentidadReceptor]
+        ? descripcionOtro(
+            tipoDocumentoIdentidadReceptor === tipoDocumentoReceptor.Otro,
+            data.descripcionTipoDocumentoIdentidadReceptor,
+            descripcionTipoDocumentoReceptor[tipoDocumentoIdentidadReceptor]
+          )
         : undefined,
     dNumIDRec: data.numeroDocumentoIdentidad,
     dNomRec: data.nombreReceptor,
     dNomFanRec: data.nombreFantasiaReceptor,
     dDirRec: data.direccionReceptor,
     dNumCasRec: data.numeroCasaReceptor,
-    dDepRec: departamentoReceptor,
+    cDepRec: departamentoReceptor,
     dDesDepRec:
       departamentoReceptor !== undefined
         ? descripcionCodigoDepartamento[departamentoReceptor]
         : undefined,
-    dDisRec: distritoReceptor,
+    cDisRec: distritoReceptor,
     dDesDisRec:
       distritoReceptor !== undefined ? descripcionCodigoDistrito[distritoReceptor] : undefined,
     cCiuRec: ciudadReceptor,

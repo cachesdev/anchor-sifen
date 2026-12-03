@@ -10,6 +10,13 @@ describe('xml-gen — trimStrings', () => {
     expect(obj.correo).toBe('hola@correo.com');
   });
 
+  it('deja sin definir los strings vacíos o en blanco', () => {
+    const obj: { telefono?: string; celular?: string } = { telefono: '', celular: '   ' };
+    trimStrings(obj);
+    expect(obj.telefono).toBeUndefined();
+    expect(obj.celular).toBeUndefined();
+  });
+
   it('no modifica instancias de Big', () => {
     const big = new Big(100);
     const obj = { valor: big };

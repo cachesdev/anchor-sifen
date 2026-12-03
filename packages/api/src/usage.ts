@@ -132,7 +132,7 @@ export async function emitirFacturaElectronica() {
   const withQR = api.attachQR(signed.value);
   if (!withQR.success) return withQR.error;
 
-  const result = await api.recibe({ digitoControl: '0', xmlDE: withQR.value });
+  const result = await api.recibe({ digitoControl: '1', xmlDE: withQR.value });
   if (!result.success) return result.error;
 
   return result.value;
@@ -148,11 +148,11 @@ export async function emitirLote(xmls: string[]) {
     csc: 'ABCD0000000000000000000000000000'
   });
 
-  const batchResult = await api.recibeLote({ digitoControl: '0', DE: xmls });
+  const batchResult = await api.recibeLote({ digitoControl: '1', DE: xmls });
   if (!batchResult.success) return batchResult.error;
 
   const status = await api.consultaLote({
-    digitoControl: '0',
+    digitoControl: '1',
     numeroLote: batchResult.value.numeroLote!
   });
   if (!status.success) return status.error;
@@ -170,7 +170,7 @@ export async function consultarRUC() {
     csc: 'ABCD0000000000000000000000000000'
   });
 
-  const result = await api.consultaRUC({ digitoControl: '0', ruc: '80012345-1' });
+  const result = await api.consultaRUC({ digitoControl: '1', ruc: '80012345-1' });
   if (!result.success) return result.error;
   return result.value.contenedorRuc?.razonSocial;
 }
@@ -183,7 +183,7 @@ export async function consultarDE(cdc: string) {
     csc: 'ABCD0000000000000000000000000000'
   });
 
-  const result = await api.consultaDE({ digitoControl: '0', cdc });
+  const result = await api.consultaDE({ digitoControl: '1', cdc });
   if (!result.success) return result.error;
   return result.value.contenedorDE.protocoloAutorizacion;
 }
@@ -197,7 +197,7 @@ export async function enviarEvento(cdc: string) {
   });
 
   const result = await api.enviarEvento({
-    digitoControl: '0',
+    digitoControl: '1',
     evento: {
       tipo: 'cancelacion',
       idEvento: '1',

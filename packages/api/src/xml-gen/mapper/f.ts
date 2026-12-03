@@ -1,13 +1,20 @@
+import type { Big } from 'big.js';
 import type { SubtotalesTotales } from '../../sifen/types/clean/f';
 import type { GTotSub } from '../../sifen/types/raw/f';
 import { optionalBigToFixed } from './helpers';
 
+// El paso de derive deja sin definir los campos que no aplican. Un cero definido
+// debe informarse: SIFEN lo exige cuando hay ítems de esa afectación (p. ej. 2352, 2356).
+function presentBigToFixed(value: Big | undefined): string | undefined {
+  return optionalBigToFixed(value, 8, { keepZero: true });
+}
+
 export function mapSubtotalesTotalesToRaw(data: SubtotalesTotales): GTotSub {
   return {
-    dSubExe: optionalBigToFixed(data.subtotalExenta, 8),
-    dSubExo: optionalBigToFixed(data.subtotalExonerada, 8),
-    dSub5: optionalBigToFixed(data.subtotalIva5, 8),
-    dSub10: optionalBigToFixed(data.subtotalIva10, 8),
+    dSubExe: presentBigToFixed(data.subtotalExenta),
+    dSubExo: presentBigToFixed(data.subtotalExonerada),
+    dSub5: presentBigToFixed(data.subtotalIva5),
+    dSub10: presentBigToFixed(data.subtotalIva10),
     dTotOpe: data.totalBrutoOperacion.toFixed(8),
     dTotDesc: data.totalDescuentoParticular.toFixed(8),
     dTotDescGlotem: data.totalDescuentoGlobal.toFixed(8),
@@ -19,15 +26,15 @@ export function mapSubtotalesTotalesToRaw(data: SubtotalesTotales): GTotSub {
     dRedon: data.redondeoOperacion.toFixed(4),
     dComi: optionalBigToFixed(data.comisionOperacion, 8),
     dTotGralOpe: data.totalNetoOperacion.toFixed(8),
-    dIVA5: optionalBigToFixed(data.liquidacionIva5, 8),
-    dIVA10: optionalBigToFixed(data.liquidacionIva10, 8),
+    dIVA5: presentBigToFixed(data.liquidacionIva5),
+    dIVA10: presentBigToFixed(data.liquidacionIva10),
     dLiqTotIVA5: optionalBigToFixed(data.liquidacionTotalIva5, 8),
     dLiqTotIVA10: optionalBigToFixed(data.liquidacionTotalIva10, 8),
     dIVAComi: optionalBigToFixed(data.liquidacionIvaComision, 8),
-    dTotIVA: optionalBigToFixed(data.liquidacionTotalIva, 8),
-    dBaseGrav5: optionalBigToFixed(data.totalBaseGravada5, 8),
-    dBaseGrav10: optionalBigToFixed(data.totalBaseGravada10, 8),
-    dTBasGraIVA: optionalBigToFixed(data.totalBaseGravadaIva, 8),
-    dTotalGs: optionalBigToFixed(data.totalOperacionGs, 8)
+    dTotIVA: presentBigToFixed(data.liquidacionTotalIva),
+    dBaseGrav5: presentBigToFixed(data.totalBaseGravada5),
+    dBaseGrav10: presentBigToFixed(data.totalBaseGravada10),
+    dTBasGraIVA: presentBigToFixed(data.totalBaseGravadaIva),
+    dTotalGs: presentBigToFixed(data.totalOperacionGs)
   };
 }

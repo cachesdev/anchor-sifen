@@ -1,6 +1,7 @@
 import type { Carga, UsoGeneral } from '../../../sifen/types/clean/g';
 import type { GCamCarg, GCamGen } from '../../../sifen/types/raw/g';
-import { optionalMapper } from './helpers';
+import { caracteristicasCarga } from '../../../sifen/types/enums';
+import { descripcionEmisor, optionalMapper } from './helpers';
 
 export function mapGCamGenToClean(data: GCamGen): UsoGeneral {
   return {
@@ -17,6 +18,10 @@ export function mapGCamCargToClean(data: GCamCarg): Carga {
     totalVolumenMercaderia: data.dTotVolMerc,
     unidadMedidaTotalPeso: data.cUniMedTotPes,
     totalPesoMercaderia: data.dTotPesMerc,
-    caracteristicasCarga: data.iCarCarga
+    caracteristicasCarga: data.iCarCarga,
+    descripcionCaracteristicasCarga: descripcionEmisor(
+      data.iCarCarga === caracteristicasCarga.Otro,
+      data.dDesCarCarga
+    )
   };
 }

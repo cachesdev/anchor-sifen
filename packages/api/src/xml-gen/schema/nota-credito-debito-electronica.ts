@@ -7,7 +7,7 @@ import type {
   NotaDebitoElectronicaInput,
   OperacionComercial
 } from '../../sifen/types';
-import { toBig, toOptionalBig } from '../big';
+import { toBig, toCantidad, toOptionalBig } from '../big';
 import { clone } from '../clone';
 import { trimStrings } from '../trim';
 import { enumsSchema } from './schema';
@@ -25,7 +25,7 @@ function normalizeOperacionComercial(out: NotaElectronica): void {
 function normalizeItem(
   item: NotaElectronica['datosEspecificosPorTipoDE']['itemsOperacion'][number]
 ): void {
-  item.cantidadProductoServicio = toBig(item.cantidadProductoServicio);
+  item.cantidadProductoServicio = toCantidad(item.cantidadProductoServicio);
   item.cantidadQuiebraMerma = toOptionalBig(item.cantidadQuiebraMerma);
   item.porcentajeQuiebraMerma = toOptionalBig(item.porcentajeQuiebraMerma);
 

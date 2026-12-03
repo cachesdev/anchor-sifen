@@ -10,7 +10,7 @@ describe('xml-gen — cdc', () => {
     puntoExpedicion: '005',
     numeroDocumento: '0636619',
     tipoContribuyente: 2,
-    fechaEmision: new Date(2026, 4, 7),
+    fechaEmision: new Date('2026-05-07T12:00:00-03:00'),
     tipoEmision: 1,
     codigoSeguridad: 501598448
   } as const;
@@ -57,6 +57,12 @@ describe('xml-gen — cdc', () => {
       expect(codSeg).toBeGreaterThanOrEqual(100_000_000);
       expect(codSeg).toBeLessThanOrEqual(999_999_999);
       expect(codSeg).not.toEqual(validCDC.codigoSeguridad);
+    });
+
+    it('toma el día de emisión en hora de Paraguay', () => {
+      // 22:30 del 17 de enero en Paraguay; en UTC ya es 18 de enero.
+      const cdc = generateCDC({ ...validCDC, fechaEmision: new Date('2025-01-18T01:30:00Z') });
+      expect(cdc.slice(25, 33)).toBe('20250117');
     });
 
     it('calcula correctamente el DV', () => {
@@ -113,10 +119,7 @@ describe('xml-gen — cdc', () => {
 
     it('extrae fechaEmision correctamente', () => {
       const fields = parseCDC(validCDCString);
-      expect(fields.fechaEmision).toBeInstanceOf(Date);
-      expect(fields.fechaEmision.getFullYear()).toBe(2026);
-      expect(fields.fechaEmision.getMonth()).toBe(4);
-      expect(fields.fechaEmision.getDate()).toBe(7);
+      expect(fields.fechaEmision).toEqual(new Date('2026-05-07T00:00:00-03:00'));
     });
 
     it('rechaza CDC de longitud incorrecta', () => {

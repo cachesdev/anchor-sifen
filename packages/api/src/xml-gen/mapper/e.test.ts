@@ -1,9 +1,11 @@
 import { Big } from 'big.js';
 import { describe, expect, it } from 'vitest';
 import {
+  createComprasPublicas,
   createCondicionOperacion,
   createIvaItem,
   createItemOperacion,
+  createPagoCheque,
   createPagoContadoEntregaInicial,
   createPagoCredito,
   createPagoTarjetaCreditoDebito,
@@ -13,9 +15,11 @@ import {
   createValorRestaItem
 } from '../../test-utils/factories/base';
 import {
+  mapComprasPublicasToRaw,
   mapCondicionOperacionToRaw,
   mapIvaItemToRaw,
   mapItemOperacionToRaw,
+  mapPagoChequeToRaw,
   mapPagoContadoEntregaInicialToRaw,
   mapPagoCreditoToRaw,
   mapPagoTarjetaCreditoDebitoToRaw,
@@ -40,6 +44,24 @@ describe('mapper — e', () => {
     it('resuelve descripcion de unidadMedida 77 a UNI', () => {
       const input = createItemOperacion({ unidadMedida: 77 });
       expect(mapItemOperacionToRaw(input).dDesUniMed).toBe('UNI');
+    });
+
+    it('conserva los ceros a la izquierda de los códigos del ítem', () => {
+      const input = createItemOperacion({
+        partidaArancelaria: '0201',
+        ncm: '02011000',
+        codigoGtinProducto: '00012345'
+      });
+      expect(mapItemOperacionToRaw(input)).toMatchObject({
+        dParAranc: '0201',
+        dNCM: '02011000',
+        dGtin: '00012345'
+      });
+    });
+
+    it('resuelve descripcion de unidadMedida 79 con el texto del XSD', () => {
+      const input = createItemOperacion({ unidadMedida: 79 });
+      expect(mapItemOperacionToRaw(input).dDesUniMed).toBe('kg/m2');
     });
 
     it('resuelve descripcion de paisOrigen PRY a Paraguay', () => {
@@ -83,6 +105,17 @@ describe('mapper — e', () => {
       const input = createIvaItem({ formaAfectacionTributariaIVA: 1 });
       expect(mapIvaItemToRaw(input).dDesAfecIVA).toBe('Gravado IVA');
     });
+
+    it.each([
+      [2, 'Exonerado (Art. 100 - Ley 6380/2019)'],
+      [4, 'Gravado parcial (Grav- Exento)']
+    ] as const)(
+      'resuelve descripcion de formaAfectacionIVA %i con el texto del XSD',
+      (forma, texto) => {
+        const input = createIvaItem({ formaAfectacionTributariaIVA: forma });
+        expect(mapIvaItemToRaw(input).dDesAfecIVA).toBe(texto);
+      }
+    );
   });
 
   describe('mapCondicionOperacionToRaw', () => {
@@ -184,7 +217,34 @@ describe('mapper — e', () => {
     });
   });
 
+  describe('mapPagoChequeToRaw', () => {
+    it('padea numeroCheque a 8 digitos con ceros a la izquierda', () => {
+      const input = createPagoCheque({ numeroCheque: '1234567' });
+      expect(mapPagoChequeToRaw(input).dNumCheq).toBe('01234567');
+    });
+  });
+
+  describe('mapComprasPublicasToRaw', () => {
+    it('padea los códigos de contratación con ceros a la izquierda', () => {
+      const input = createComprasPublicas({
+        entidadContratacion: 123,
+        anoContratacion: 5,
+        secuenciaContratacion: 42
+      });
+      expect(mapComprasPublicasToRaw(input)).toMatchObject({
+        dEntCont: '00123',
+        dAnoCont: '05',
+        dSecCont: '0000042'
+      });
+    });
+  });
+
   describe('mapValorRestaItemToRaw', () => {
+    it('conserva el total en guaraníes del ítem cuando es cero', () => {
+      const input = createValorRestaItem({ valorTotalOperacionItemGs: new Big(0) });
+      expect(mapValorRestaItemToRaw(input).dTotOpeGs).toBe('0.00000000');
+    });
+
     it('omite campos de descuento cuando son cero', () => {
       const input = createValorRestaItem({
         descuentoParticularItem: new Big(0),

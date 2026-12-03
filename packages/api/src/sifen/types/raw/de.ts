@@ -180,7 +180,7 @@ export interface GTimb {
    * C - C004 | Número del timbrado | Pagina 63
    * Observaciones: Debe coincidir con la estructura de timbrado
    */
-  dNumTim: number;
+  dNumTim: string;
   /**
    * C - C005 | Establecimiento | Pagina 64
    *

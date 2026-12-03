@@ -30,6 +30,13 @@ describe('mapper — d', () => {
       expect(mapOperacionComercialToRaw(input).dDesMoneOpe).toBe('Guarani');
     });
 
+    it('resuelve descripcion de tipoTransaccion mixta con el texto de NT-010', () => {
+      const input = createOperacionComercial({ tipoTransaccion: 3 });
+      expect(mapOperacionComercialToRaw(input).dDesTipTra).toBe(
+        'Mixto (Venta de mercadería y servicios)'
+      );
+    });
+
     it('resuelve descripcion de tipoImpuestoAfectado', () => {
       const input = createOperacionComercial({ monedaOperacion: 'PYG', tipoImpuestoAfectado: 1 });
       expect(mapOperacionComercialToRaw(input).dDesTImp).toBe('IVA');
@@ -72,6 +79,11 @@ describe('mapper — d', () => {
     it('deja dRucRec undefined cuando no hay RUC', () => {
       const input = createReceptor({ rucReceptor: undefined });
       expect(mapReceptorToRaw(input).dRucRec).toBeUndefined();
+    });
+
+    it('informa departamento y distrito como cDepRec y cDisRec', () => {
+      const input = createReceptor({ departamentoReceptor: 6, distritoReceptor: 62 });
+      expect(mapReceptorToRaw(input)).toMatchObject({ cDepRec: 6, cDisRec: 62 });
     });
 
     it('pasa el DV precalculado por el paso de derive', () => {

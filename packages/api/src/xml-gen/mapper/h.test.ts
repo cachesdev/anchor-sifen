@@ -20,6 +20,17 @@ describe('mapper — h', () => {
     expect(mapDocumentoElectronicoAsociadoToRaw(input).dDTipoDocAso).toBe('Factura');
   });
 
+  it('padea timbrado del documento impreso y número de constancia con ceros a la izquierda', () => {
+    const input = createDocumentoElectronicoAsociado({
+      numeroTimbradoDocumentoImpreso: 1234567,
+      numeroConstancia: 123
+    });
+    expect(mapDocumentoElectronicoAsociadoToRaw(input)).toMatchObject({
+      dNTimDI: '01234567',
+      dNumCons: '00000000123'
+    });
+  });
+
   it('transfiere CDC del documento referenciado tal cual', () => {
     const cdc = '01800195515031005001331122026030517018918303';
     const input = createDocumentoElectronicoAsociado({ cdcDocumentoReferenciado: cdc });

@@ -21,7 +21,7 @@ import {
   mapTransporteToRaw
 } from './e';
 import { mapEmisorToRaw, mapOperacionComercialToRaw, mapReceptorToRaw } from './d';
-import { formatDate, optionalMapper } from './helpers';
+import { formatDate, optionalMapper, padZeros } from './helpers';
 
 export function mapOperacionDEToRaw(data: OperacionDE): GOpeDE {
   const tipoEmision = asLiteral(data.tipoEmision);
@@ -41,10 +41,10 @@ export function mapTimbradoToRaw(data: Timbrado): GTimb {
   return {
     iTiDE: tipoDocumento,
     dDesTiDE: descripcionTipoDocumentoElectronico[tipoDocumento],
-    dNumTim: data.numeroTimbrado,
-    dEst: data.establecimiento.toString().padStart(3, '0'),
-    dPunExp: data.puntoExpedicion.toString().padStart(3, '0'),
-    dNumDoc: data.numeroDocumento.toString().padStart(7, '0'),
+    dNumTim: padZeros(data.numeroTimbrado, 8),
+    dEst: padZeros(data.establecimiento, 3),
+    dPunExp: padZeros(data.puntoExpedicion, 3),
+    dNumDoc: padZeros(data.numeroDocumento, 7),
     dSerieNum: data.serieNumero,
     dFeIniT: formatDate(data.fechaInicioVigencia, 'date')
   };

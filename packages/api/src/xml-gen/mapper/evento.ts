@@ -4,7 +4,8 @@ import {
   descripcionModalidadTransporte,
   descripcionTipoDocumentoReceptor,
   descripcionTipoDocumentoTransportista,
-  descripcionTipoTransporte
+  descripcionTipoTransporte,
+  tipoDocumentoReceptor as tipoDocumentoReceptorEnum
 } from '../../sifen/types/enums';
 import { asLiteral } from '../../sifen/types/union';
 import { descripcionCodigoCiudad } from '../../gen/ciudades';
@@ -13,7 +14,7 @@ import { descripcionCodigoDistrito } from '../../gen/distritos';
 import { descripcionCodigoPais } from '../../gen/paises';
 import { toBig } from '../big';
 import { calcularDv, extraerRuc } from '../ruc';
-import { formatDate } from './helpers';
+import { descripcionOtro, formatDate, padZeros } from './helpers';
 
 export function mapEventoRegistrableToRaw(evento: EventoRegistrable, fechaFirma: Date): RGesEve {
   return {
@@ -34,11 +35,11 @@ function mapEventoPayloadToRaw(evento: EventoRegistrable): RGesEve['rEve']['gGro
     case 'inutilizacion':
       return {
         rGeVeInu: {
-          dNumTim: evento.numeroTimbrado,
-          dEst: evento.establecimiento,
-          dPunExp: evento.puntoExpedicion,
-          dNumIn: evento.numeroInicio,
-          dNumFin: evento.numeroFin,
+          dNumTim: padZeros(evento.numeroTimbrado, 8),
+          dEst: padZeros(evento.establecimiento, 3),
+          dPunExp: padZeros(evento.puntoExpedicion, 3),
+          dNumIn: padZeros(evento.numeroInicio, 7),
+          dNumFin: padZeros(evento.numeroFin, 7),
           iTiDE: asLiteral(evento.tipoDE),
           mOtEve: evento.motivo,
           dSerieNum: evento.serie
@@ -235,7 +236,11 @@ function mapEventoPayloadToRaw(evento: EventoRegistrable): RGesEve['rEve']['gGro
           iTipIDRec: tipoDocumentoReceptor,
           dDTipIDRec:
             tipoDocumentoReceptor !== undefined
-              ? descripcionTipoDocumentoReceptor[tipoDocumentoReceptor]
+              ? descripcionOtro(
+                  tipoDocumentoReceptor === tipoDocumentoReceptorEnum.Otro,
+                  evento.descripcionTipoDocumentoReceptor,
+                  descripcionTipoDocumentoReceptor[tipoDocumentoReceptor]
+                )
               : undefined,
           dNumIDRec: evento.numeroDocumentoReceptor,
           dNomRec: evento.nombreReceptor,

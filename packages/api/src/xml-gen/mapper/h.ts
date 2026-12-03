@@ -6,7 +6,7 @@ import {
 } from '../../sifen/types/enums';
 import type { GCamDEAsoc } from '../../sifen/types/raw/h';
 import { asLiteral } from '../../sifen/types/union';
-import { formatDate } from './helpers';
+import { formatDate, padZeros } from './helpers';
 
 export function mapDocumentoElectronicoAsociadoToRaw(
   data: DocumentoElectronicoAsociado
@@ -19,19 +19,10 @@ export function mapDocumentoElectronicoAsociadoToRaw(
     iTipDocAso: tipoDocumentoAsociado,
     dDesTipDocAso: descripcionTipoDocumentoAsociado[tipoDocumentoAsociado],
     dCdCDERef: data.cdcDocumentoReferenciado,
-    dNTimDI: data.numeroTimbradoDocumentoImpreso,
-    dEstDocAso:
-      data.establecimiento !== undefined
-        ? String(data.establecimiento).padStart(3, '0')
-        : undefined,
-    dPExpDocAso:
-      data.puntoExpedicion !== undefined
-        ? String(data.puntoExpedicion).padStart(3, '0')
-        : undefined,
-    dNumDocAso:
-      data.numeroDocumento !== undefined
-        ? String(data.numeroDocumento).padStart(7, '0')
-        : undefined,
+    dNTimDI: padZeros(data.numeroTimbradoDocumentoImpreso, 8),
+    dEstDocAso: padZeros(data.establecimiento, 3),
+    dPExpDocAso: padZeros(data.puntoExpedicion, 3),
+    dNumDocAso: padZeros(data.numeroDocumento, 7),
     iTipoDocAso: tipoDocumentoImpreso,
     dDTipoDocAso:
       tipoDocumentoImpreso !== undefined
@@ -43,7 +34,7 @@ export function mapDocumentoElectronicoAsociadoToRaw(
     iTipCons: tipoConstancia,
     dDesTipCons:
       tipoConstancia !== undefined ? descripcionTipoConstancia[tipoConstancia] : undefined,
-    dNumCons: data.numeroConstancia,
+    dNumCons: padZeros(data.numeroConstancia, 11),
     dNumControl: data.numeroControlConstancia,
     dRucFus: data.rucFusionado
   };

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
-import { createEmisor } from '../../../test-utils/factories/base';
-import { mapEmisorToRaw } from '../d';
-import { mapGEmisToClean } from './d';
+import { createEmisor, createReceptor } from '../../../test-utils/factories/base';
+import { mapEmisorToRaw, mapReceptorToRaw } from '../d';
+import { mapGDatRecToClean, mapGEmisToClean } from './d';
 
 describe('mapper reverse — d', () => {
   describe('mapGEmisToClean', () => {
@@ -14,6 +14,27 @@ describe('mapper reverse — d', () => {
 
       expect(clean.rucEmisor).toBe('80001234');
       expect(clean.digitoVerificadorEmisor).toBe(5);
+    });
+  });
+
+  describe('mapGDatRecToClean', () => {
+    it('conserva la descripción que dio el emisor para un tipo de documento "Otro"', () => {
+      const raw = mapReceptorToRaw(
+        createReceptor({
+          tipoDocumentoIdentidadReceptor: 9,
+          descripcionTipoDocumentoIdentidadReceptor: 'Carnet consular'
+        })
+      );
+
+      expect(mapGDatRecToClean(raw).descripcionTipoDocumentoIdentidadReceptor).toBe(
+        'Carnet consular'
+      );
+    });
+
+    it('no guarda la descripción de tabla de un tipo de documento conocido', () => {
+      const raw = mapReceptorToRaw(createReceptor({ tipoDocumentoIdentidadReceptor: 1 }));
+
+      expect(mapGDatRecToClean(raw).descripcionTipoDocumentoIdentidadReceptor).toBeUndefined();
     });
   });
 });

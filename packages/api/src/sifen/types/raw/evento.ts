@@ -1,3 +1,4 @@
+import type { LiteralUnion } from 'type-fest';
 import type { CodigoCiudad, DescripcionCodigoCiudad } from '../../../gen/ciudades';
 import type { CodigoDepartamento, DescripcionCodigoDepartamento } from '../../../gen/departamentos';
 import type { CodigoDistrito, DescripcionCodigoDistrito } from '../../../gen/distritos';
@@ -279,7 +280,7 @@ export interface RGEveNom {
   /** GENFE010 | iTipIDRec | Tipo de documento de identidad del receptor | NT 027 sec. 1.1 | Ocu 0-1; código 6=Tarjeta Diplomática. */
   iTipIDRec?: TipoDocumentoReceptor;
   /** GENFE011 | dDTipIDRec | Descripción del tipo de documento de identidad | NT 027 sec. 1.1 | Ocu 0-1; obligatorio si existe GENFE010. */
-  dDTipIDRec?: DescripcionTipoDocumentoReceptor;
+  dDTipIDRec?: LiteralUnion<DescripcionTipoDocumentoReceptor, string>;
   /** GENFE012 | dNumIDRec | Número de documento de identidad | NT 014 sec. 1.1 | Ocu 0-1; obligatorio si GENFE004=2. */
   dNumIDRec?: string;
   /** GENFE013 | dNomRec | Nombre o razón social del receptor del DTE | NT 014 sec. 1.1 | Ocu 1-1. */

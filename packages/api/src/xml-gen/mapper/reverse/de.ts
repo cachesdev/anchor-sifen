@@ -79,7 +79,7 @@ export function mapGOpeDEToClean(data: GOpeDE): OperacionDE {
 export function mapGTimbToClean(data: GTimb): Timbrado {
   return {
     tipoDocumento: data.iTiDE,
-    numeroTimbrado: data.dNumTim,
+    numeroTimbrado: parsePaddedNumber(data.dNumTim, 'dNumTim'),
     establecimiento: parsePaddedNumber(data.dEst, 'dEst'),
     puntoExpedicion: parsePaddedNumber(data.dPunExp, 'dPunExp'),
     numeroDocumento: parsePaddedNumber(data.dNumDoc, 'dNumDoc'),

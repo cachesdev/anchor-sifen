@@ -53,6 +53,11 @@ export interface CamposFacturaElectronica {
    */
   indicadorPresencia: LiteralUnion<IndicadorPresencia, number>;
   /**
+   * E1 - E012 | dDesIndPres | Texto que describe el documento u opción cuando E011 = 9 (Otro).
+   * En ese caso SIFEN espera esta descripción en lugar de un texto fijo.
+   */
+  descripcionIndicadorPresencia?: string;
+  /**
    * E1 - E013 | dFecEmNR | Fecha futura del traslado de mercadería | Pagina 74
    *
    * Formato: AAAA-MM-DD
@@ -351,6 +356,11 @@ export interface PagoContadoEntregaInicial {
    */
   tipoPago: LiteralUnion<TipoPago, number>;
   /**
+   * E7.1 - E607 | dDesTiPag | Texto que describe el documento u opción cuando E606 = 99 (Otro).
+   * En ese caso SIFEN espera esta descripción en lugar de un texto fijo.
+   */
+  descripcionTipoPago?: string;
+  /**
    * E7.1 - E608 | dMonTiPag | Monto por tipo de pago | Pagina 82
    */
   montoTipoPago: Big;
@@ -397,6 +407,11 @@ export interface PagoTarjetaCreditoDebito {
    *   99= Otro
    */
   denominacionTarjeta: LiteralUnion<DenominacionTarjeta, number>;
+  /**
+   * E7.1.1 - E622 | dDesDenTarj | Texto que describe el documento u opción cuando E621 = 99 (Otro).
+   * En ese caso SIFEN espera esta descripción en lugar de un texto fijo.
+   */
+  descripcionDenominacionTarjeta?: string;
   /**
    * E7.1.1 - E623 | dRSProTar | Razón social de la procesadora de tarjeta | Pagina 83
    */
@@ -533,11 +548,11 @@ export interface ItemOperacion {
   /**
    * E8 - E702 | dParAranc | Partida arancelaria | Pagina 85
    */
-  partidaArancelaria?: number;
+  partidaArancelaria?: string;
   /**
    * E8 - E703 | dNCM | Nomenclatura común del Mercosur (NCM) | Pagina 85
    */
-  ncm?: number;
+  ncm?: string;
   /**
    * E8 - E704 | dDncpG | Código DNCP – Nivel General | Pagina 86
    *
@@ -556,12 +571,12 @@ export interface ItemOperacion {
    * E8 - E706 | dGtin | Código GTIN por producto | Pagina 86
    * Observaciones: Informar si la mercadería tiene GTIN
    */
-  codigoGtinProducto?: number;
+  codigoGtinProducto?: string;
   /**
    * E8 - E707 | dGtinPq | Código GTIN por paquete | Pagina 86
    * Observaciones: Informar si el paquete tiene GTIN
    */
-  codigoGtinPaquete?: number;
+  codigoGtinPaquete?: string;
   /**
    * E8 - E708 | dDesProSer | Descripción del producto y/o servicio | Pagina 86
    * Observaciones: Equivalente a nombre del producto establecido en la RG 24/2019
@@ -756,9 +771,9 @@ export interface IvaItem {
    *
    * Observaciones:
    *   1= Gravado IVA
-   *   2= Exonerado (Art. 83- Ley 125/91)
+   *   2= Exonerado (Art. 100 - Ley 6380/2019)
    *   3= Exento
-   *   4= Gravado parcial (Grav-Exento)
+   *   4= Gravado parcial (Grav- Exento)
    */
   formaAfectacionTributariaIVA: LiteralUnion<FormaAfectacionTributariaIVA, number>;
   /**
