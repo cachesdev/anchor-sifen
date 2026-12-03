@@ -7,6 +7,7 @@ import { autofacturaElectronicaSchema } from './schema/autofactura-electronica';
 import type { AutofacturaElectronicaInput } from '../sifen/types';
 import {
   condicionOperacionEnum,
+  formaAfectacionTributariaIVA,
   tipoConstancia,
   tipoDocumentoAsociado,
   tipoImpuestoAfectado,
@@ -82,6 +83,31 @@ function createAutofacturaElectronicaInput({
   } as AutofacturaElectronicaInput;
 }
 
+interface ItemGravadoOptions {
+  precioUnitario: number;
+  cantidad?: number;
+  tasaIva?: 5 | 10;
+  descuento?: number;
+}
+
+function createItemGravado({
+  precioUnitario,
+  cantidad = 1,
+  tasaIva = 10,
+  descuento
+}: ItemGravadoOptions) {
+  const item = createItemOperacion_Input();
+  item.cantidadProductoServicio = cantidad;
+  item.valorItem.precioUnitario = precioUnitario;
+  item.valorItem.valorRestaItem.descuentoParticularItem = descuento;
+  item.ivaItem = {
+    formaAfectacionTributariaIVA: formaAfectacionTributariaIVA.Gravado,
+    proporcionGravadaIva: 100,
+    tasaIva
+  };
+  return item;
+}
+
 describe('xml-gen — de-pipeline', () => {
   const frozenTime = new Date('2026-04-30T12:00:00Z');
 
@@ -155,6 +181,52 @@ describe('xml-gen — de-pipeline', () => {
     for (const item of result.value.raw.gDtipDE.gCamItem!) {
       expect(item.gValorItem!.gValorRestaItem.dDescGloItem).toBeUndefined();
     }
+  });
+
+  it('informa en cero los subtotales de una tasa cuyo único ítem está bonificado', () => {
+    const input = createFacturaElectronicaInput();
+    input.datosGeneralesOperacion.operacionComercial.tipoImpuestoAfectado =
+      tipoImpuestoAfectado.IVA;
+    input.datosEspecificosPorTipoDE.itemsOperacion = [
+      createItemGravado({ precioUnitario: 100000, tasaIva: 10 }),
+      createItemGravado({ precioUnitario: 20000, tasaIva: 5, descuento: 20000 })
+    ];
+
+    const result = prepareDE(input, facturaElectronicaSchema, 'FacturaElectronica');
+    if (!result.success) throw result.error;
+
+    expect(result.value.raw.gTotSub).toMatchObject({
+      dSub5: '0.00000000',
+      dIVA5: '0.00000000',
+      dBaseGrav5: '0.00000000'
+    });
+  });
+
+  it('calcula el total bruto del ítem con la cantidad de 8 decimales que informa', () => {
+    const input = createFacturaElectronicaInput();
+    input.datosEspecificosPorTipoDE.itemsOperacion = [
+      createItemGravado({ precioUnitario: 100000, cantidad: 1.23456789 })
+    ];
+
+    const result = prepareDE(input, facturaElectronicaSchema, 'FacturaElectronica');
+    if (!result.success) throw result.error;
+
+    const [item] = result.value.raw.gDtipDE.gCamItem!;
+    expect(item!.dCantProSer).toBe('1.23456789');
+    expect(item!.gValorItem!.dTotBruOpeItem).toBe('123456.78900000');
+  });
+
+  it('informa la descripción que da el emisor para un tipo de documento "Otro"', () => {
+    const input = createFacturaElectronicaInput();
+    Object.assign(input.datosGeneralesOperacion.receptor, {
+      tipoDocumentoIdentidadReceptor: 9,
+      descripcionTipoDocumentoIdentidadReceptor: 'Carnet consular'
+    });
+
+    const result = prepareDE(input, facturaElectronicaSchema, 'FacturaElectronica');
+    if (!result.success) throw result.error;
+
+    expect(result.value.raw.gDatGralOpe.gDatRec.dDTipIDRec).toBe('Carnet consular');
   });
 
   it('retorna Err de negocio si AFE usa moneda distinta a PYG antes del mapeo XML', () => {

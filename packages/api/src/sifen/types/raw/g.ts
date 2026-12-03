@@ -1,3 +1,4 @@
+import type { LiteralUnion } from 'type-fest';
 import type {
   CaracteristicasCarga,
   DescripcionCaracteristicasCarga,
@@ -104,5 +105,5 @@ export interface GCamCarg {
    *   Si G057 = 3, informar la característica de la carga
    *   Obligatorio cuando lo exige la RG 41/14 – Obligatorio para KUDE
    */
-  dDesCarCarga?: DescripcionCaracteristicasCarga;
+  dDesCarCarga?: LiteralUnion<DescripcionCaracteristicasCarga, string>;
 }

@@ -1,3 +1,4 @@
+import type { LiteralUnion } from 'type-fest';
 import type { CodigoCiudad, DescripcionCodigoCiudad } from '../../../gen/ciudades';
 import type { CodigoDepartamento, DescripcionCodigoDepartamento } from '../../../gen/departamentos';
 import type { CodigoDistrito, DescripcionCodigoDistrito } from '../../../gen/distritos';
@@ -81,7 +82,7 @@ export interface GCamFE {
    *   6=” Operación cíclica”
    *   Si E011 = 9 informar el indicador de presencia
    */
-  dDesIndPres: DescripcionIndicadorPresencia;
+  dDesIndPres: LiteralUnion<DescripcionIndicadorPresencia, string>;
   /**
    * E1 - E013 | Fecha futura del traslado de mercadería | Pagina 74
    *
@@ -111,15 +112,15 @@ export interface GCompPub {
   /**
    * E1.1 - E022 | Entidad - Código emitido por la DNCP | Pagina 74
    */
-  dEntCont: number;
+  dEntCont: string;
   /**
    * E1.1 - E023 | Año - Código emitido por la DNCP | Pagina 74
    */
-  dAnoCont: number;
+  dAnoCont: string;
   /**
    * E1.1 - E024 | Secuencia - emitido por la DNCP | Pagina 74
    */
-  dSecCont: number;
+  dSecCont: string;
   /**
    * E1.1 - E025 | Fecha de emisión del código de contratación por la DNCP | Pagina 75
    *
@@ -515,7 +516,7 @@ export interface GPaConEIni {
    *   21 = “Pago Electrónico”
    *   Si E606 = 99, informar el tipo de pago
    */
-  dDesTiPag: DescripcionTipoPago;
+  dDesTiPag: LiteralUnion<DescripcionTipoPago, string>;
   /**
    * E7.1 - E608 | Monto por tipo de pago | Pagina 82
    */
@@ -581,7 +582,7 @@ export interface GPagTarCD {
    *   6= “Cabal”
    *   Si E621 = 99 informar la descripción de la denominación de la tarjeta
    */
-  dDesDenTarj: DescripcionDenominacionTarjeta;
+  dDesDenTarj: LiteralUnion<DescripcionDenominacionTarjeta, string>;
   /**
    * E7.1.1 - E623 | Razón social de la procesadora de tarjeta | Pagina 83
    */
@@ -729,11 +730,11 @@ export interface GCamItem {
   /**
    * E8 - E702 | Partida arancelaria | Pagina 85
    */
-  dParAranc?: number;
+  dParAranc?: string;
   /**
    * E8 - E703 | Nomenclatura común del Mercosur (NCM) | Pagina 85
    */
-  dNCM?: number;
+  dNCM?: string;
   /**
    * E8 - E704 | Código DNCP – Nivel General | Pagina 86
    *
@@ -752,12 +753,12 @@ export interface GCamItem {
    * E8 - E706 | Código GTIN por producto | Pagina 86
    * Observaciones: Informar si la mercadería tiene GTIN
    */
-  dGtin?: number;
+  dGtin?: string;
   /**
    * E8 - E707 | Código GTIN por paquete | Pagina 86
    * Observaciones: Informar si el paquete tiene GTIN
    */
-  dGtinPq?: number;
+  dGtinPq?: string;
   /**
    * E8 - E708 | Descripción del producto y/o servicio | Pagina 86
    * Observaciones: Equivalente a nombre del producto establecido en la RG 24/2019
@@ -968,9 +969,9 @@ export interface GCamIVA {
    *
    * Observaciones:
    *   1= Gravado IVA
-   *   2= Exonerado (Art. 83- Ley 125/91)
+   *   2= Exonerado (Art. 100 - Ley 6380/2019)
    *   3= Exento
-   *   4= Gravado parcial (Grav-Exento)
+   *   4= Gravado parcial (Grav- Exento)
    */
   iAfecIVA: FormaAfectacionTributariaIVA;
   /**
@@ -979,9 +980,9 @@ export interface GCamIVA {
    * Observaciones:
    *   Referente al campo E731
    *   1= “Gravado IVA”
-   *   2= “Exonerado (Art. 83- Ley 125/91)”
+   *   2= “Exonerado (Art. 100 - Ley 6380/2019)”
    *   3= “Exento”
-   *   4= “Gravado parcial (Grav-Exento)”
+   *   4= “Gravado parcial (Grav- Exento)”
    */
   dDesAfecIVA: DescripcionFormaAfectacionTributariaIVA;
   /**

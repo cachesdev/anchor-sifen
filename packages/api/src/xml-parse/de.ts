@@ -24,7 +24,6 @@ const NUMBER_PATHS = new Set([
   'rDE.DE.dSisFact',
   'rDE.DE.gOpeDE.iTipEmi',
   'rDE.DE.gTimb.iTiDE',
-  'rDE.DE.gTimb.dNumTim',
   'rDE.DE.gDatGralOpe.gOpeCom.iTipTra',
   'rDE.DE.gDatGralOpe.gOpeCom.iTImp',
   'rDE.DE.gDatGralOpe.gOpeCom.dCondTiCam',
@@ -44,13 +43,10 @@ const NUMBER_PATHS = new Set([
   'rDE.DE.gDatGralOpe.gDatRec.dDVRec',
   'rDE.DE.gDatGralOpe.gDatRec.iTipIDRec',
   'rDE.DE.gDatGralOpe.gDatRec.dNumCasRec',
-  'rDE.DE.gDatGralOpe.gDatRec.dDepRec',
-  'rDE.DE.gDatGralOpe.gDatRec.dDisRec',
+  'rDE.DE.gDatGralOpe.gDatRec.cDepRec',
+  'rDE.DE.gDatGralOpe.gDatRec.cDisRec',
   'rDE.DE.gDatGralOpe.gDatRec.cCiuRec',
   'rDE.DE.gDtipDE.gCamFE.iIndPres',
-  'rDE.DE.gDtipDE.gCamFE.gCompPub.dEntCont',
-  'rDE.DE.gDtipDE.gCamFE.gCompPub.dAnoCont',
-  'rDE.DE.gDtipDE.gCamFE.gCompPub.dSecCont',
   'rDE.DE.gDtipDE.gCamAE.iNatVen',
   'rDE.DE.gDtipDE.gCamAE.iTipIDVen',
   'rDE.DE.gDtipDE.gCamAE.dNumCasVen',
@@ -72,10 +68,6 @@ const NUMBER_PATHS = new Set([
   'rDE.DE.gDtipDE.gCamCond.gPaConEIni[].gPagTarCD.iForProPa',
   'rDE.DE.gDtipDE.gCamCond.gPagCred.iCondCred',
   'rDE.DE.gDtipDE.gCamCond.gPagCred.dCuotas',
-  'rDE.DE.gDtipDE.gCamItem[].dParAranc',
-  'rDE.DE.gDtipDE.gCamItem[].dNCM',
-  'rDE.DE.gDtipDE.gCamItem[].dGtin',
-  'rDE.DE.gDtipDE.gCamItem[].dGtinPq',
   'rDE.DE.gDtipDE.gCamItem[].cUniMed',
   'rDE.DE.gDtipDE.gCamItem[].cRelMerc',
   'rDE.DE.gDtipDE.gCamItem[].gCamIVA.iAfecIVA',
@@ -109,10 +101,8 @@ const NUMBER_PATHS = new Set([
   'rDE.DE.gCamGen.gCamCarg.dTotPesMerc',
   'rDE.DE.gCamGen.gCamCarg.iCarCarga',
   'rDE.DE.gCamDEAsoc.iTipDocAso',
-  'rDE.DE.gCamDEAsoc.dNTimDI',
   'rDE.DE.gCamDEAsoc.iTipoDocAso',
-  'rDE.DE.gCamDEAsoc.iTipCons',
-  'rDE.DE.gCamDEAsoc.dNumCons'
+  'rDE.DE.gCamDEAsoc.iTipCons'
 ]);
 
 export function parseDEXML(xml: string): Result<DocumentoElectronico, XMLParseError> {

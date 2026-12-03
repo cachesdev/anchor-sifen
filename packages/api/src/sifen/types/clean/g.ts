@@ -73,4 +73,9 @@ export interface Carga {
    *   Obligatorio cuando lo exige la RG 41/14
    */
   caracteristicasCarga?: LiteralUnion<CaracteristicasCarga, number>;
+  /**
+   * G1 - G058 | dDesCarCarga | Texto que describe el documento u opción cuando G057 = 3 (Otro).
+   * En ese caso SIFEN espera esta descripción en lugar de un texto fijo.
+   */
+  descripcionCaracteristicasCarga?: string;
 }

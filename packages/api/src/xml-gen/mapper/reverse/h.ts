@@ -1,12 +1,12 @@
 import type { DocumentoElectronicoAsociado } from '../../../sifen/types/clean/h';
 import type { GCamDEAsoc } from '../../../sifen/types/raw/h';
-import { parseOptionalRawDate } from './helpers';
+import { parseOptionalPaddedNumber, parseOptionalRawDate } from './helpers';
 
 export function mapGCamDEAsocToClean(data: GCamDEAsoc): DocumentoElectronicoAsociado {
   return {
     tipoDocumentoAsociado: data.iTipDocAso,
     cdcDocumentoReferenciado: data.dCdCDERef,
-    numeroTimbradoDocumentoImpreso: data.dNTimDI,
+    numeroTimbradoDocumentoImpreso: parseOptionalPaddedNumber(data.dNTimDI, 'dNTimDI'),
     establecimiento: data.dEstDocAso,
     puntoExpedicion: data.dPExpDocAso,
     numeroDocumento: data.dNumDocAso,
@@ -15,7 +15,7 @@ export function mapGCamDEAsocToClean(data: GCamDEAsoc): DocumentoElectronicoAsoc
     numeroComprobanteRetencion: data.dNumComRet,
     numeroResolucionCreditoFiscal: data.dNumResCF,
     tipoConstancia: data.iTipCons,
-    numeroConstancia: data.dNumCons,
+    numeroConstancia: parseOptionalPaddedNumber(data.dNumCons, 'dNumCons'),
     numeroControlConstancia: data.dNumControl,
     rucFusionado: data.dRucFus
   };

@@ -7,6 +7,7 @@ import { SIFEN_ENDPOINTS, SIFEN_NS, SOAP_HEADER_XML } from './config.js';
 import type { SifenEnvironment } from './client.js';
 import type { Agent } from 'node:https';
 import { escapeXml } from './validation.js';
+import { extraerRuc } from '../xml-gen/ruc';
 import type { SIFENConsRUCResponse } from '../sifen/types/api.js';
 import { Err, type Result } from '../result';
 import { SifenError } from './sifen-error';
@@ -63,7 +64,7 @@ export class SifenRucClient {
       const client = await this.getClient();
       const [parsed, raw] = await client.rEnviConsRUCAsync(
         {
-          $xml: `<dId>${escapeXml(digitoControl)}</dId><dRUCCons>${escapeXml(ruc)}</dRUCCons>`
+          $xml: `<dId>${escapeXml(digitoControl)}</dId><dRUCCons>${escapeXml(extraerRuc(ruc))}</dRUCCons>`
         } as never,
         {
           overrideRootElement: {

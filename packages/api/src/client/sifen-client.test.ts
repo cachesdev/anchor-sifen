@@ -40,6 +40,31 @@ describe('client — buildLote', () => {
   });
 });
 
+describe('client — consultaRUC', () => {
+  it('consulta el RUC sin el dígito verificador', async () => {
+    const api = new SifenAPI({
+      environment: 'test',
+      certificateSource: createDummyPKCS12Source(),
+      idCSC: '1',
+      csc: 'ABCD0000000000000000000000000000'
+    });
+    let requestXml: string | undefined;
+
+    (
+      api as unknown as { soap: { rucClient: { clientPromise: Promise<unknown> } } }
+    ).soap.rucClient.clientPromise = Promise.resolve({
+      rEnviConsRUCAsync: (request: { $xml: string }) => {
+        requestXml = request.$xml;
+        return Promise.resolve([{}, '']);
+      }
+    });
+
+    await api.consultaRUC({ digitoControl: '1', ruc: '80012345-1' });
+
+    expect(requestXml).toContain('<dRUCCons>80012345</dRUCCons>');
+  });
+});
+
 describe('client — enviarEvento', () => {
   it('genera y firma XML de evento antes de enviarlo por SOAP', async () => {
     const api = new SifenAPI({

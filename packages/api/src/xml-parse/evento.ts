@@ -2,6 +2,7 @@ import { convert } from 'xmlbuilder2';
 import * as v from 'valibot';
 import { Err, Ok, type Result } from '../result';
 import type { Evento, EventoMetadata } from '../sifen/types/clean';
+import { tipoDocumentoReceptor } from '../sifen/types/enums';
 import {
   directChildren,
   directElementChildren,
@@ -414,6 +415,8 @@ function mapPayload(
         tipoContribuyenteReceptor: parseOptionalNumber(data.iTiContRec, 'iTiContRec'),
         rucReceptor: data.dRucRec,
         tipoDocumentoReceptor: parseOptionalNumber(data.iTipIDRec, 'iTipIDRec'),
+        descripcionTipoDocumentoReceptor:
+          data.iTipIDRec === String(tipoDocumentoReceptor.Otro) ? data.dDTipIDRec : undefined,
         numeroDocumentoReceptor: data.dNumIDRec,
         nombreReceptor: data.dNomRec,
         nombreFantasiaReceptor: data.dNomFanRec,

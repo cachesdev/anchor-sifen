@@ -32,6 +32,15 @@ describe('mapper — helpers', () => {
       expect(result).toMatch(/^\d{4}-\d{2}-\d{2}$/);
     });
 
+    it('conserva el día de una fecha sin hora creada en UTC', () => {
+      expect(formatDate(new Date('2025-12-11'), 'date')).toBe('2025-12-11');
+    });
+
+    it('toma el día en hora de Paraguay cuando la fecha tiene hora', () => {
+      // 22:30 del 11 de diciembre en Paraguay; en UTC ya es 12 de diciembre.
+      expect(formatDate(new Date('2025-12-12T01:30:00Z'), 'date')).toBe('2025-12-11');
+    });
+
     it('formatea fecha a date-time en zona Asuncion', () => {
       const date = new Date(2024, 0, 15, 10, 30, 0);
       const result = formatDate(date, 'date-time');

@@ -14,7 +14,8 @@ import type {
   GOpeCom,
   GRespDE
 } from '../../../sifen/types/raw/d';
-import { optionalMapper, parseOptionalBig } from './helpers';
+import { tipoDocumentoReceptor, tipoDocumentoResponsableDE } from '../../../sifen/types/enums';
+import { descripcionEmisor, optionalMapper, parseOptionalBig } from './helpers';
 
 export function mapGOblAfeToClean(data: GOblAfe): ObligacionesAfectadas {
   return {
@@ -44,6 +45,10 @@ export function mapGActEcoToClean(data: GActEco): ActividadEconomica {
 export function mapGRespDEToClean(data: GRespDE): ResponsableDE {
   return {
     tipoDocumentoIdentidadResponsableDE: data.iTipIDRespDE,
+    descripcionTipoDocumentoIdentidadResponsableDE: descripcionEmisor(
+      data.iTipIDRespDE === tipoDocumentoResponsableDE.Otro,
+      data.dDTipIDRespDE
+    ),
     numeroDocumentoIdentidadResponsableDE: data.dNumIDRespDE,
     nombreResponsableDE: data.dNomRespDE,
     cargoResponsableDE: data.dCarRespDE
@@ -82,13 +87,17 @@ export function mapGDatRecToClean(data: GDatRec): Receptor {
     rucReceptor: data.dRucRec,
     digitoVerificadorReceptor: data.dDVRec,
     tipoDocumentoIdentidadReceptor: data.iTipIDRec,
+    descripcionTipoDocumentoIdentidadReceptor: descripcionEmisor(
+      data.iTipIDRec === tipoDocumentoReceptor.Otro,
+      data.dDTipIDRec
+    ),
     numeroDocumentoIdentidad: data.dNumIDRec,
     nombreReceptor: data.dNomRec,
     nombreFantasiaReceptor: data.dNomFanRec,
     direccionReceptor: data.dDirRec,
     numeroCasaReceptor: data.dNumCasRec,
-    departamentoReceptor: data.dDepRec,
-    distritoReceptor: data.dDisRec,
+    departamentoReceptor: data.cDepRec,
+    distritoReceptor: data.cDisRec,
     ciudadReceptor: data.cCiuRec,
     telefonoReceptor: data.dTelRec,
     celularReceptor: data.dCelRec,

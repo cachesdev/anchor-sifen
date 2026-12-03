@@ -18,7 +18,7 @@ describe('mapper reverse — de', () => {
         gTimb: {
           iTiDE: 1,
           dDesTiDE: descripcionTipoDocumentoElectronico[1],
-          dNumTim: 12345678,
+          dNumTim: '12345678',
           dEst: '001',
           dPunExp: '002',
           dNumDoc: '0000003',

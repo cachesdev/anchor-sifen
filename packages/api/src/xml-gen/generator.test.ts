@@ -21,7 +21,7 @@ describe('xml-gen — generator', () => {
       gTimb: {
         iTiDE: 1,
         dDesTiDE: 'Factura electrónica',
-        dNumTim: 12345678,
+        dNumTim: '12345678',
         dEst: '001',
         dPunExp: '001',
         dNumDoc: '0000001',
@@ -76,7 +76,7 @@ describe('xml-gen — generator', () => {
         cdc: '01800195515031005001331122026030517018918308',
         motivo: 'Error en datos'
       },
-      new Date('2026-04-30T12:00:00')
+      new Date('2026-04-30T12:00:00-03:00')
     );
 
     const xml = generateEventoXML(raw);
@@ -94,6 +94,27 @@ describe('xml-gen — generator', () => {
     expect(xml).toContain('<rGeVeCan>');
     expect(xml).toContain('<Id>01800195515031005001331122026030517018918308</Id>');
     expect(xml).toContain('<mOtEve>Error en datos</mOtEve>');
+  });
+
+  it('padea establecimiento, punto y rango de una inutilización con ceros a la izquierda', () => {
+    const raw = mapEventoRegistrableToRaw(
+      {
+        tipo: 'inutilizacion',
+        idEvento: '124',
+        numeroTimbrado: '12345678',
+        establecimiento: '1',
+        puntoExpedicion: '2',
+        numeroInicio: '15',
+        numeroFin: '20',
+        tipoDE: 1,
+        motivo: 'Numeración no utilizada'
+      },
+      new Date('2026-04-30T12:00:00-03:00')
+    );
+
+    expect(raw.rEve.gGroupTiEvt).toMatchObject({
+      rGeVeInu: { dEst: '001', dPunExp: '002', dNumIn: '0000015', dNumFin: '0000020' }
+    });
   });
 
   it('deriva descripciones disponibles al mapear nominacion', () => {

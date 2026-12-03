@@ -49,7 +49,7 @@ export interface GCamDEAsoc {
    *   Obligatorio si H002=2
    *   No informar si H002 = 1 o 3
    */
-  dNTimDI?: number;
+  dNTimDI?: string;
   /**
    * H - H006 | Establecimiento | Pagina 108
    *
@@ -156,7 +156,7 @@ export interface GCamDEAsoc {
    *   Obligatorio cuando H002 = 3 y H014 = 2
    *   No informar cuando H002 ≠ 3
    */
-  dNumCons?: number;
+  dNumCons?: string;
   /**
    * H - H017 | Número de control de la constancia | Pagina 110
    *

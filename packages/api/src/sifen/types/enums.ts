@@ -169,7 +169,7 @@ export type TipoTransaccion = ValueOf<typeof tipoTransaccion>;
 export const descripcionTipoTransaccion = {
   [tipoTransaccion.VentaMercaderia]: 'Venta de mercadería',
   [tipoTransaccion.PrestacionServicios]: 'Prestación de servicios',
-  [tipoTransaccion.Mixto]: 'Mixto',
+  [tipoTransaccion.Mixto]: 'Mixto (Venta de mercadería y servicios)',
   [tipoTransaccion.VentaActivoFijo]: 'Venta de activo fijo',
   [tipoTransaccion.VentaDivisas]: 'Venta de divisas',
   [tipoTransaccion.CompraDivisas]: 'Compra de divisas',
@@ -823,9 +823,9 @@ export type DescripcionCodigoDatosRelevanciaMercaderias = ValueOf<
  *
  * Observaciones:
  *   1= Gravado IVA
- *   2= Exonerado (Art. 83- Ley 125/91)
+ *   2= Exonerado (Art. 100 - Ley 6380/2019)
  *   3= Exento
- *   4= Gravado parcial (Grav-Exento)
+ *   4= Gravado parcial (Grav- Exento)
  */
 export const formaAfectacionTributariaIVA = {
   Gravado: 1,
@@ -836,9 +836,9 @@ export const formaAfectacionTributariaIVA = {
 export type FormaAfectacionTributariaIVA = ValueOf<typeof formaAfectacionTributariaIVA>;
 export const descripcionFormaAfectacionTributariaIVA = {
   [formaAfectacionTributariaIVA.Gravado]: 'Gravado IVA',
-  [formaAfectacionTributariaIVA.Exonerado]: 'Exonerado (Art. 83- Ley 125/91)',
+  [formaAfectacionTributariaIVA.Exonerado]: 'Exonerado (Art. 100 - Ley 6380/2019)',
   [formaAfectacionTributariaIVA.Exento]: 'Exento',
-  [formaAfectacionTributariaIVA.GravadoParcial]: 'Gravado parcial (Grav-Exento)'
+  [formaAfectacionTributariaIVA.GravadoParcial]: 'Gravado parcial (Grav- Exento)'
 } as const satisfies Record<FormaAfectacionTributariaIVA, string>;
 export type DescripcionFormaAfectacionTributariaIVA = ValueOf<
   typeof descripcionFormaAfectacionTributariaIVA
@@ -1199,7 +1199,7 @@ export const unidadMedida = {
 export type UnidadMedida = ValueOf<typeof unidadMedida>;
 export const descripcionUnidadMedida = {
   [unidadMedida.Unidad]: 'UNI',
-  [unidadMedida.KilogramosPorMetroCuadrado]: 'kg/m²',
+  [unidadMedida.KilogramosPorMetroCuadrado]: 'kg/m2',
   [unidadMedida.Kilogramos]: 'kg',
   [unidadMedida.Gramos]: 'g',
   [unidadMedida.Metros]: 'm',

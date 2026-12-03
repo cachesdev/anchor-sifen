@@ -46,7 +46,10 @@ import {
   descripcionTipoOperacionVentaVehiculos,
   descripcionTipoPago,
   descripcionTipoTransporte,
-  descripcionUnidadMedida
+  descripcionUnidadMedida,
+  denominacionTarjeta as denominacionTarjetaEnum,
+  indicadorPresencia as indicadorPresenciaEnum,
+  tipoPago as tipoPagoEnum
 } from '../../sifen/types/enums';
 import type {
   GCamAE,
@@ -84,7 +87,14 @@ import { descripcionCodigoDepartamento } from '../../gen/departamentos';
 import { descripcionCodigoDistrito } from '../../gen/distritos';
 import { codigoMoneda } from '../../gen/monedas';
 import { descripcionCodigoPais } from '../../gen/paises';
-import { formatDate, optionalBigToFixed, optionalMapper } from './helpers';
+import {
+  bigToFixedBetween,
+  descripcionOtro,
+  formatDate,
+  optionalBigToFixed,
+  optionalMapper,
+  padZeros
+} from './helpers';
 import { extraerRuc } from '../ruc';
 
 export function mapCamposFacturaElectronicaToRaw(data: CamposFacturaElectronica): GCamFE {
@@ -92,7 +102,11 @@ export function mapCamposFacturaElectronicaToRaw(data: CamposFacturaElectronica)
 
   return {
     iIndPres: indicadorPresencia,
-    dDesIndPres: descripcionIndicadorPresencia[indicadorPresencia],
+    dDesIndPres: descripcionOtro(
+      indicadorPresencia === indicadorPresenciaEnum.Otro,
+      data.descripcionIndicadorPresencia,
+      descripcionIndicadorPresencia[indicadorPresencia]
+    ),
     dFecEmNR: formatDate(data.fechaFuturaTrasladoMercaderia, 'date'),
     gCompPub: optionalMapper(mapComprasPublicasToRaw, data.comprasPublicas)
   };
@@ -101,9 +115,9 @@ export function mapCamposFacturaElectronicaToRaw(data: CamposFacturaElectronica)
 export function mapComprasPublicasToRaw(data: ComprasPublicas): GCompPub {
   return {
     dModCont: data.modalidadContratacion,
-    dEntCont: data.entidadContratacion,
-    dAnoCont: data.anoContratacion,
-    dSecCont: data.secuenciaContratacion,
+    dEntCont: padZeros(data.entidadContratacion, 5),
+    dAnoCont: padZeros(data.anoContratacion, 2),
+    dSecCont: padZeros(data.secuenciaContratacion, 7),
     dFeCodCont: formatDate(data.fechaEmisionCodigoContratacion, 'date')
   };
 }
@@ -188,7 +202,11 @@ export function mapPagoContadoEntregaInicialToRaw(data: PagoContadoEntregaInicia
 
   return {
     iTiPago: tipoPago,
-    dDesTiPag: descripcionTipoPago[tipoPago],
+    dDesTiPag: descripcionOtro(
+      tipoPago === tipoPagoEnum.Otro,
+      data.descripcionTipoPago,
+      descripcionTipoPago[tipoPago]
+    ),
     dMonTiPag: data.montoTipoPago.toFixed(4),
     cMoneTiPag: monedaTipoPago,
     dDMoneTiPag: codigoMoneda[monedaTipoPago],
@@ -203,7 +221,11 @@ export function mapPagoTarjetaCreditoDebitoToRaw(data: PagoTarjetaCreditoDebito)
 
   return {
     iDenTarj: denominacionTarjeta,
-    dDesDenTarj: descripcionDenominacionTarjeta[denominacionTarjeta],
+    dDesDenTarj: descripcionOtro(
+      denominacionTarjeta === denominacionTarjetaEnum.Otro,
+      data.descripcionDenominacionTarjeta,
+      descripcionDenominacionTarjeta[denominacionTarjeta]
+    ),
     dRSProTar: data.razonSocialProcesadoraTarjeta,
     dRUCProTar:
       data.rucProcesadoraTarjeta !== undefined ? extraerRuc(data.rucProcesadoraTarjeta) : undefined,
@@ -217,7 +239,7 @@ export function mapPagoTarjetaCreditoDebitoToRaw(data: PagoTarjetaCreditoDebito)
 
 export function mapPagoChequeToRaw(data: PagoCheque): GPagCheq {
   return {
-    dNumCheq: data.numeroCheque,
+    dNumCheq: padZeros(data.numeroCheque, 8),
     dBcoEmi: data.bancoEmisor
   };
 }
@@ -262,7 +284,7 @@ export function mapItemOperacionToRaw(data: ItemOperacion): GCamItem {
     dDesProSer: data.descripcionProductoServicio,
     cUniMed: unidadMedida,
     dDesUniMed: descripcionUnidadMedida[unidadMedida],
-    dCantProSer: data.cantidadProductoServicio.toFixed(4),
+    dCantProSer: bigToFixedBetween(data.cantidadProductoServicio, 4, 8),
     cPaisOrig: paisOrigen,
     dDesPaisOrig: paisOrigen !== undefined ? descripcionCodigoPais[paisOrigen] : undefined,
     dInfItem: data.informacionItem,
@@ -299,7 +321,8 @@ export function mapValorRestaItemToRaw(data: ValorRestaItem): GValorRestaItem {
     dAntPreUniIt: optionalBigToFixed(data.anticipoParticularItem, 8, { keepZero: true }),
     dAntGloPreUniIt: optionalBigToFixed(data.anticipoGlobalItem, 8, { keepZero: true }),
     dTotOpeItem: data.valorTotalOperacionItem.toFixed(8),
-    dTotOpeGs: optionalBigToFixed(data.valorTotalOperacionItemGs, 8)
+    // Con tipo de cambio por ítem (E725), SIFEN exige EA009 aunque sea cero (error 1857).
+    dTotOpeGs: optionalBigToFixed(data.valorTotalOperacionItemGs, 8, { keepZero: true })
   };
 }
 

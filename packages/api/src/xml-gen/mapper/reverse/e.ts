@@ -58,17 +58,24 @@ import type {
   GVehNuevo,
   GVehTras
 } from '../../../sifen/types/raw/e';
+import { denominacionTarjeta, indicadorPresencia, tipoPago } from '../../../sifen/types/enums';
 import {
+  descripcionEmisor,
   optionalMapper,
   parseBig,
   parseOptionalBig,
   parseOptionalRawDate,
+  parsePaddedNumber,
   requireValue
 } from './helpers';
 
 export function mapGCamFEToClean(data: GCamFE): CamposFacturaElectronica {
   return {
     indicadorPresencia: data.iIndPres,
+    descripcionIndicadorPresencia: descripcionEmisor(
+      data.iIndPres === indicadorPresencia.Otro,
+      data.dDesIndPres
+    ),
     fechaFuturaTrasladoMercaderia: parseOptionalRawDate(data.dFecEmNR, 'date', 'dFecEmNR'),
     comprasPublicas: optionalMapper(mapGCompPubToClean, data.gCompPub)
   };
@@ -77,9 +84,9 @@ export function mapGCamFEToClean(data: GCamFE): CamposFacturaElectronica {
 export function mapGCompPubToClean(data: GCompPub): ComprasPublicas {
   return {
     modalidadContratacion: data.dModCont,
-    entidadContratacion: data.dEntCont,
-    anoContratacion: data.dAnoCont,
-    secuenciaContratacion: data.dSecCont,
+    entidadContratacion: parsePaddedNumber(data.dEntCont, 'dEntCont'),
+    anoContratacion: parsePaddedNumber(data.dAnoCont, 'dAnoCont'),
+    secuenciaContratacion: parsePaddedNumber(data.dSecCont, 'dSecCont'),
     fechaEmisionCodigoContratacion: parseOptionalRawDate(data.dFeCodCont, 'date', 'dFeCodCont')!
   };
 }
@@ -129,6 +136,7 @@ export function mapGCamCondToClean(data: GCamCond): CondicionOperacion {
 export function mapGPaConEIniToClean(data: GPaConEIni): PagoContadoEntregaInicial {
   return {
     tipoPago: data.iTiPago,
+    descripcionTipoPago: descripcionEmisor(data.iTiPago === tipoPago.Otro, data.dDesTiPag),
     montoTipoPago: parseBig(data.dMonTiPag, 'dMonTiPag'),
     monedaTipoPago: data.cMoneTiPag,
     tipoCambioTipoPago: parseOptionalBig(data.dTiCamTiPag, 'dTiCamTiPag'),
@@ -140,6 +148,10 @@ export function mapGPaConEIniToClean(data: GPaConEIni): PagoContadoEntregaInicia
 export function mapGPagTarCDToClean(data: GPagTarCD): PagoTarjetaCreditoDebito {
   return {
     denominacionTarjeta: data.iDenTarj,
+    descripcionDenominacionTarjeta: descripcionEmisor(
+      data.iDenTarj === denominacionTarjeta.Otro,
+      data.dDesDenTarj
+    ),
     razonSocialProcesadoraTarjeta: data.dRSProTar,
     rucProcesadoraTarjeta: data.dRUCProTar,
     digitoVerificadorProcesadoraTarjeta: data.dDVProTar,

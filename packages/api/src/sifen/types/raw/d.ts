@@ -1,3 +1,4 @@
+import type { LiteralUnion } from 'type-fest';
 import type { CodigoCiudad, DescripcionCodigoCiudad } from '../../../gen/ciudades';
 import type { CodigoDepartamento, DescripcionCodigoDepartamento } from '../../../gen/departamentos';
 import type { CodigoDistrito, DescripcionCodigoDistrito } from '../../../gen/distritos';
@@ -347,7 +348,7 @@ export interface GRespDE {
    *   4= “Carnet de residencia”
    *   Si D141 = 9 informar el tipo de documento de identidad del responsable de la generación del DE
    */
-  dDTipIDRespDE: DescripcionTipoDocumentoResponsableDE;
+  dDTipIDRespDE: LiteralUnion<DescripcionTipoDocumentoResponsableDE, string>;
   /**
    * D2.2 - D143 | Número de documento de identidad del responsable de la generación del DE | Pagina 70
    */
@@ -450,7 +451,7 @@ export interface GDatRec {
    *   exoneración fiscal
    *   Si D208 = 9 informar el tipo de documento de identidad del receptor
    */
-  dDTipIDRec?: DescripcionTipoDocumentoReceptor;
+  dDTipIDRec?: LiteralUnion<DescripcionTipoDocumentoReceptor, string>;
   /**
    * D3 - D210 | Número de documento de identidad | Pagina 72
    *
@@ -485,7 +486,7 @@ export interface GDatRec {
   /**
    * D3 - D219 | Código del departamento del receptor | Pagina 72
    */
-  dDepRec?: CodigoDepartamento;
+  cDepRec?: CodigoDepartamento;
   /**
    * D3 - D220 | Descripción del departamento del receptor | Pagina 72
    */
@@ -493,7 +494,7 @@ export interface GDatRec {
   /**
    * D3 - D221 | Código del distrito del receptor | Pagina 72
    */
-  dDisRec?: CodigoDistrito;
+  cDisRec?: CodigoDistrito;
   /**
    * D3 - D222 | Descripción del distrito del receptor | Pagina 72
    */

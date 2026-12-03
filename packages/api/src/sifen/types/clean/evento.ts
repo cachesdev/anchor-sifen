@@ -276,6 +276,8 @@ export interface EventoNominacionFacturaElectronica extends EventoRegistrableBas
   rucReceptor?: string;
   /** GENFE010 | iTipIDRec | Tipo de documento de identidad del receptor | NT 027 sec. 1.1 | Ocu 0-1; código 6=Tarjeta Diplomática. */
   tipoDocumentoReceptor?: LiteralUnion<TipoDocumentoReceptor, number>;
+  /** GENFE011 | dDTipIDRec | Descripción del tipo de documento | NT 027 sec. 1.1 | Texto del emisor cuando GENFE010=9 (Otro). */
+  descripcionTipoDocumentoReceptor?: string;
   /** GENFE012 | dNumIDRec | Número de documento de identidad | NT 014 sec. 1.1 | Ocu 0-1; obligatorio si GENFE004=2. */
   numeroDocumentoReceptor?: string;
   /** GENFE013 | dNomRec | Nombre o razón social del receptor del DTE | NT 014 sec. 1.1 | Ocu 1-1. */

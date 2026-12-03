@@ -1,4 +1,7 @@
+import { DateTime } from 'luxon';
 import { calcularDv } from './ruc';
+
+const ZONA_PARAGUAY = 'America/Asuncion';
 
 /**
  * Genera un numero de 9 digitos enteros criptograficamente aleatorio.
@@ -33,11 +36,9 @@ export interface CDCFields {
   codigoSeguridad?: number;
 }
 
+// El CDC lleva el día de dFeEmiDE, que se informa en hora de Paraguay (error 1000 si difieren).
 function toAAAAMMDD(fecha: Date): string {
-  const yyyy = fecha.getFullYear();
-  const mm = String(fecha.getMonth() + 1).padStart(2, '0');
-  const dd = String(fecha.getDate()).padStart(2, '0');
-  return `${yyyy}${mm}${dd}`;
+  return DateTime.fromJSDate(fecha, { zone: ZONA_PARAGUAY }).toFormat('yyyyMMdd');
 }
 
 export function generateCDC(input: CDCFields): string {
@@ -64,10 +65,9 @@ export function parseCDC(cdc: string): Required<CDCFields> {
     throw new Error(`CDC invalido: se esperaban 44 caracteres, se recibieron ${cdc.length}.`);
   }
 
-  const fechaStr = cdc.slice(25, 33);
-  const yyyy = Number(fechaStr.slice(0, 4));
-  const mm = Number(fechaStr.slice(4, 6)) - 1;
-  const dd = Number(fechaStr.slice(6, 8));
+  const fechaEmision = DateTime.fromFormat(cdc.slice(25, 33), 'yyyyMMdd', {
+    zone: ZONA_PARAGUAY
+  }).toJSDate();
 
   return {
     tipoDocumento: Number(cdc.slice(0, 2)),
@@ -77,7 +77,7 @@ export function parseCDC(cdc: string): Required<CDCFields> {
     puntoExpedicion: cdc.slice(14, 17),
     numeroDocumento: cdc.slice(17, 24),
     tipoContribuyente: Number(cdc[24]),
-    fechaEmision: new Date(yyyy, mm, dd),
+    fechaEmision,
     tipoEmision: Number(cdc[33]),
     codigoSeguridad: Number(cdc.slice(34, 43))
   };

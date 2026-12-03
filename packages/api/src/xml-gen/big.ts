@@ -42,6 +42,14 @@ export function toBig(value: number | Big): Big {
   return new Big(value);
 }
 
+/**
+ * Normaliza la cantidad de un ítem (E711, dCantProSer) a los 8 decimales que
+ * admite NT-023, para que los totales se calculen con el valor que recibe SIFEN.
+ */
+export function toCantidad(value: number | Big): Big {
+  return toBig(value).round(8);
+}
+
 export function toOptionalBig(value: number | Big | undefined): Big | undefined {
   return value !== undefined ? toBig(value) : undefined;
 }

@@ -94,6 +94,10 @@ describe('SOAP — validacion', () => {
       expect(() => normalizeControlId('')).toThrow();
     });
 
+    it('lanza error si el valor es cero', () => {
+      expect(() => normalizeControlId('0')).toThrow('mayor o igual a 1');
+    });
+
     it('convierte number a string automaticamente', () => {
       expect(normalizeControlId(42)).toBe('42');
     });

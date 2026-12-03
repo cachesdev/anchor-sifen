@@ -18,7 +18,8 @@ const SignedXmlSchema = v.pipe(
 const ControlIdSchema = v.pipe(
   v.string('controlId debe ser un string.'),
   v.transform((value) => value.trim()),
-  v.regex(/^\d{1,15}$/, 'controlId debe ser numerico con 1 a 15 digitos.')
+  v.regex(/^\d{1,15}$/, 'controlId debe ser numerico con 1 a 15 digitos.'),
+  v.check((value) => Number(value) >= 1, 'controlId debe ser mayor o igual a 1.')
 );
 
 export function normalizeSignedXml(signedXml: string): string {

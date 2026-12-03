@@ -223,7 +223,7 @@ if (!withQR.success) {
 
 // 5. Enviar a SIFEN
 const result = await api.recibe({
-  digitoControl: '0',
+  digitoControl: '1',
   xmlDE: withQR.value
 });
 
@@ -239,7 +239,7 @@ if (result.success) {
 
 ```ts
 const batchResult = await api.recibeLote({
-  digitoControl: '0',
+  digitoControl: '1',
   DE: [xmlFirmado1, xmlFirmado2, xmlFirmado3]
 });
 
@@ -252,7 +252,7 @@ console.log('Lote Nro:', batchResult.value.numeroLote);
 
 // Consultar resultado del lote
 const status = await api.consultaLote({
-  digitoControl: '0',
+  digitoControl: '1',
   numeroLote: batchResult.value.numeroLote
 });
 
@@ -264,13 +264,13 @@ if (status.success) {
 ### Consultar RUC, DE
 
 ```ts
-const rucResult = await api.consultaRUC({ digitoControl: '0', ruc: '80012345-1' });
+const rucResult = await api.consultaRUC({ digitoControl: '1', ruc: '80012345-1' });
 if (rucResult.success) {
   console.log('Razon social:', rucResult.value.contenedorRuc?.razonSocial);
 }
 
 const deResult = await api.consultaDE({
-  digitoControl: '0',
+  digitoControl: '1',
   cdc: '0123456700100100100145282250117100123456789012'
 });
 if (deResult.success) {

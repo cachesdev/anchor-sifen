@@ -25,6 +25,11 @@ describe('mapper — de', () => {
       expect(result.dNumDoc).toBe('0000042');
     });
 
+    it('padea numeroTimbrado a 8 digitos con ceros a la izquierda', () => {
+      const result = mapTimbradoToRaw(createTimbrado({ numeroTimbrado: 1234567 }));
+      expect(result.dNumTim).toBe('01234567');
+    });
+
     it('formatea fechaInicioVigencia como fecha ISO en zona Asuncion', () => {
       const result = mapTimbradoToRaw(
         createTimbrado({ fechaInicioVigencia: new Date(2024, 5, 15) })

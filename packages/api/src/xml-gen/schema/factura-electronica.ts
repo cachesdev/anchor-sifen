@@ -1,6 +1,6 @@
 import * as v from 'valibot';
 import type { FacturaElectronica, FacturaElectronicaInput } from '../../sifen/types';
-import { toBig, toOptionalBig } from '../big';
+import { toBig, toCantidad, toOptionalBig } from '../big';
 import { clone } from '../clone';
 import { trimStrings } from '../trim';
 import { enumsSchema } from './schema';
@@ -28,7 +28,7 @@ function normalizeCondicionOperacion(out: FacturaElectronica): void {
 function normalizeItem(
   item: FacturaElectronica['datosEspecificosPorTipoDE']['itemsOperacion'][number]
 ): void {
-  item.cantidadProductoServicio = toBig(item.cantidadProductoServicio);
+  item.cantidadProductoServicio = toCantidad(item.cantidadProductoServicio);
   item.cantidadQuiebraMerma = toOptionalBig(item.cantidadQuiebraMerma);
   item.porcentajeQuiebraMerma = toOptionalBig(item.porcentajeQuiebraMerma);
   const vi = item.valorItem;

@@ -264,6 +264,11 @@ export interface ResponsableDE {
    */
   tipoDocumentoIdentidadResponsableDE: LiteralUnion<TipoDocumentoResponsableDE, number>;
   /**
+   * D2.2 - D142 | dDTipIDRespDE | Texto que describe el documento u opción cuando D141 = 9 (Otro).
+   * En ese caso SIFEN espera esta descripción en lugar de un texto fijo.
+   */
+  descripcionTipoDocumentoIdentidadResponsableDE?: string;
+  /**
    * D2.2 - D143 | dNumIDRespDE | Número de documento de identidad del responsable de la generación del DE | Pagina 70
    */
   numeroDocumentoIdentidadResponsableDE: string;
@@ -349,6 +354,11 @@ export interface Receptor {
    */
   tipoDocumentoIdentidadReceptor?: LiteralUnion<TipoDocumentoReceptor, number>;
   /**
+   * D3 - D209 | dDTipIDRec | Texto que describe el documento u opción cuando D208 = 9 (Otro).
+   * En ese caso SIFEN espera esta descripción en lugar de un texto fijo.
+   */
+  descripcionTipoDocumentoIdentidadReceptor?: string;
+  /**
    * D3 - D210 | dNumIDRec | Número de documento de identidad | Pagina 72
    *
    * Observaciones:
@@ -380,11 +390,11 @@ export interface Receptor {
    */
   numeroCasaReceptor?: number;
   /**
-   * D3 - D219 | dDepRec | Código del departamento del receptor | Pagina 72
+   * D3 - D219 | cDepRec | Código del departamento del receptor | Pagina 72
    */
   departamentoReceptor?: LiteralUnion<CodigoDepartamento, number>;
   /**
-   * D3 - D221 | dDisRec | Código del distrito del receptor | Pagina 72
+   * D3 - D221 | cDisRec | Código del distrito del receptor | Pagina 72
    */
   distritoReceptor?: LiteralUnion<CodigoDistrito, number>;
   /**

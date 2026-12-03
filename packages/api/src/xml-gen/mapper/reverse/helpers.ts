@@ -5,6 +5,17 @@ export function optionalMapper<T, R>(mapper: (value: T) => R, value: T | undefin
   return value !== undefined ? mapper(value) : undefined;
 }
 
+/**
+ * Descripción de un código "Otro". Es texto del emisor, así que se conserva.
+ * Las descripciones de tabla se resuelven desde el código y no se guardan.
+ */
+export function descripcionEmisor(
+  esOtro: boolean,
+  descripcion: string | undefined
+): string | undefined {
+  return esOtro ? descripcion : undefined;
+}
+
 export function parseBig(value: string, field: string): Big {
   try {
     return new Big(value);

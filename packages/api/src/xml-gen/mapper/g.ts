@@ -1,8 +1,12 @@
 import type { Carga, UsoGeneral } from '../../sifen/types/clean/g';
-import { descripcionCaracteristicasCarga, descripcionUnidadMedida } from '../../sifen/types/enums';
+import {
+  caracteristicasCarga as caracteristicasCargaEnum,
+  descripcionCaracteristicasCarga,
+  descripcionUnidadMedida
+} from '../../sifen/types/enums';
 import type { GCamCarg, GCamGen } from '../../sifen/types/raw/g';
 import { asLiteral } from '../../sifen/types/union';
-import { optionalMapper } from './helpers';
+import { descripcionOtro, optionalMapper } from './helpers';
 
 export function mapUsoGeneralToRaw(data: UsoGeneral): GCamGen {
   return {
@@ -34,7 +38,11 @@ export function mapCargaToRaw(data: Carga): GCamCarg {
     iCarCarga: caracteristicasCarga,
     dDesCarCarga:
       caracteristicasCarga !== undefined
-        ? descripcionCaracteristicasCarga[caracteristicasCarga]
+        ? descripcionOtro(
+            caracteristicasCarga === caracteristicasCargaEnum.Otro,
+            data.descripcionCaracteristicasCarga,
+            descripcionCaracteristicasCarga[caracteristicasCarga]
+          )
         : undefined
   };
 }
