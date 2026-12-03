@@ -260,9 +260,9 @@ export function createLocalSalidaMercaderias(
     numeroCasaSalida: faker.number.int({ min: 1, max: 5000 }),
     complementoDireccion1Salida: undefined,
     complementoDireccion2Salida: undefined,
-    departamentoSalida: undefined,
+    departamentoSalida: pickFromValue(codigoDepartamento),
     distritoSalida: undefined,
-    ciudadSalida: undefined,
+    ciudadSalida: pickFromValue(codigoCiudad),
     telefonoLocalSalida: undefined,
     ...overrides
   };

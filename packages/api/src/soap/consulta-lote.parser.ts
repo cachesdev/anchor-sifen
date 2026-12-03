@@ -36,7 +36,8 @@ const gResProcLoteListSchema = v.pipe(
  * 1-5.
  */
 const consultaLoteSchema = v.object({
-  dFecProc: v.string(),
+  // MT v150, 9.3: viene vacío mientras el lote no fue procesado (0360, 0361).
+  dFecProc: v.nullish(v.string()),
   dCodResLot: v.string(),
   dMsgResLot: v.string(),
   gResProcLote: v.optional(gResProcLoteListSchema)
@@ -50,6 +51,7 @@ export function parseConsultaLote(raw: unknown): Result<SIFENConsultaLoteRespons
   if (r.dCodResLot !== SUCCESS_CONSULTA_LOTE) {
     return Err(failSifen(r.dCodResLot, r.dMsgResLot, raw));
   }
+  if (!r.dFecProc) return Err(fail(raw, 'Falta dFecProc en un lote procesado.'));
 
   const resultados: SIFENConsultaLoteResponse['resultados'] = (r.gResProcLote ?? []).map(
     (item) => ({

@@ -1088,22 +1088,19 @@ export type DescripcionTipoDocumentoAsociado = ValueOf<typeof descripcionTipoDoc
  *   2= Nota de crédito
  *   3= Nota de débito
  *   4= Nota de remisión
- *   5= Comprobante de retención
  */
 export const tipoDocumentoImpreso = {
   Factura: 1,
   NotaCredito: 2,
   NotaDebito: 3,
-  NotaRemision: 4,
-  ComprobanteRetencion: 5
+  NotaRemision: 4
 } as const;
 export type TipoDocumentoImpreso = ValueOf<typeof tipoDocumentoImpreso>;
 export const descripcionTipoDocumentoImpreso = {
   [tipoDocumentoImpreso.Factura]: 'Factura',
   [tipoDocumentoImpreso.NotaCredito]: 'Nota de crédito',
   [tipoDocumentoImpreso.NotaDebito]: 'Nota de débito',
-  [tipoDocumentoImpreso.NotaRemision]: 'Nota de remisión',
-  [tipoDocumentoImpreso.ComprobanteRetencion]: 'Comprobante de retención'
+  [tipoDocumentoImpreso.NotaRemision]: 'Nota de remisión'
 } as const satisfies Record<TipoDocumentoImpreso, string>;
 export type DescripcionTipoDocumentoImpreso = ValueOf<typeof descripcionTipoDocumentoImpreso>;
 

@@ -79,7 +79,6 @@ const NUMBER_PATHS = new Set([
   'rDE.DE.gDtipDE.gCamItem[].gVehNuevo.dAnoFab',
   'rDE.DE.gDtipDE.gCamItem[].gVehNuevo.dCapac',
   'rDE.DE.gDtipDE.gCamEsp.gGrupEner.dActiv',
-  'rDE.DE.gDtipDE.gCamEsp.gGrupAdi.dCodConDncp',
   'rDE.DE.gDtipDE.gTransp.iTipTrans',
   'rDE.DE.gDtipDE.gTransp.iModTrans',
   'rDE.DE.gDtipDE.gTransp.iRespFlete',

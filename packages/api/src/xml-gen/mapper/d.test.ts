@@ -25,9 +25,17 @@ describe('mapper — d', () => {
       expect(mapOperacionComercialToRaw(input).dTiCam).toBe('7000.0000');
     });
 
-    it('resuelve descripcion de moneda PYG', () => {
+    it('informa el codigo de moneda PYG y resuelve su descripcion', () => {
       const input = createOperacionComercial({ monedaOperacion: 'PYG' });
-      expect(mapOperacionComercialToRaw(input).dDesMoneOpe).toBe('Guarani');
+      expect(mapOperacionComercialToRaw(input)).toMatchObject({
+        cMoneOpe: 'PYG',
+        dDesMoneOpe: 'Guarani'
+      });
+    });
+
+    it('recorta la descripcion de la moneda a los 20 caracteres del XSD', () => {
+      const input = createOperacionComercial({ monedaOperacion: 'XCD' });
+      expect(mapOperacionComercialToRaw(input).dDesMoneOpe).toBe('East Carribean Dolla');
     });
 
     it('resuelve descripcion de tipoTransaccion mixta con el texto de NT-010', () => {

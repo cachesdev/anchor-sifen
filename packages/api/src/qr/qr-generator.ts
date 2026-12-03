@@ -80,7 +80,7 @@ function buildQRUrl(data: QRData, idCSC: string, csc: string, env: 'test' | 'pro
     `dTotIVA=${data.totalIVA}`,
     `cItems=${data.cantidadItems}`,
     `DigestValue=${toHex(data.digestValue)}`,
-    `IdCSC=${idCSC}`
+    `IdCSC=${idCSC.padStart(4, '0')}`
   ].join('&');
 
   const cHashQR = sha256(params + csc);

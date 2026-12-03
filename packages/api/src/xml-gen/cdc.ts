@@ -1,5 +1,5 @@
 import { DateTime } from 'luxon';
-import { calcularDv } from './ruc';
+import { calcularDv, extraerRuc } from './ruc';
 
 const ZONA_PARAGUAY = 'America/Asuncion';
 
@@ -46,7 +46,7 @@ export function generateCDC(input: CDCFields): string {
 
   const base =
     String(input.tipoDocumento).padStart(2, '0') +
-    String(input.rucEmisor).padStart(8, '0') +
+    extraerRuc(input.rucEmisor).padStart(8, '0') +
     String(input.dvEmisor).padStart(1, '0') +
     String(input.establecimiento).padStart(3, '0') +
     String(input.puntoExpedicion).padStart(3, '0') +

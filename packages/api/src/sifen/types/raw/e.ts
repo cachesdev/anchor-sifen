@@ -533,7 +533,7 @@ export interface GPaConEIni {
    * E7.1 - E610 | Descripción de la moneda por tipo de pago | Pagina 82
    * Observaciones: Referente al campo E609
    */
-  dDMoneTiPag: DescripcionCodigoMoneda;
+  dDMoneTiPag: LiteralUnion<DescripcionCodigoMoneda, string>;
   /**
    * E7.1 - E611 | Tipo de cambio por tipo de pago | Pagina 82
    * Observaciones: Obligatorio si E609 ≠ PYG
@@ -704,7 +704,7 @@ export interface GCuotas {
    * E7.2.1 - E654 | Descripción de la moneda de las cuotas | Pagina 85
    * Observaciones: Referente al campo E653
    */
-  dDMoneCuo: DescripcionCodigoMoneda;
+  dDMoneCuo: LiteralUnion<DescripcionCodigoMoneda, string>;
   /**
    * E7.2.1 - E651 | Monto de la cuota | Pagina 85
    */
@@ -1241,7 +1241,7 @@ export interface GGrupSeg {
   /**
    * E9.3.1 - EA790 | Grupo de póliza de seguros | Pagina 94
    */
-  gGrupPolSeg?: GGrupPolSeg[];
+  gGrupPolSeg: GGrupPolSeg[];
 }
 
 /**
@@ -1361,7 +1361,7 @@ export interface GGrupAdi {
   /**
    * E9.5 - E827 | Codigo de contratacion de la DNCP | Pagina 1 NT-20
    */
-  dCodConDncp?: number;
+  dCodConDncp?: string;
 }
 
 /**
@@ -1538,12 +1538,12 @@ export interface GCamSal {
    * E10.1 - E925 | Código del departamento de salida | Pagina 98
    * Observaciones: Según XSD de Departamentos
    */
-  cDepSal?: CodigoDepartamento;
+  cDepSal: CodigoDepartamento;
   /**
    * E10.1 - E926 | Descripción del departamento de salida | Pagina 98
    * Observaciones: Referente al campo E925
    */
-  dDesDepSal?: DescripcionCodigoDepartamento;
+  dDesDepSal: DescripcionCodigoDepartamento;
   /**
    * E10.1 - E927 | Código del distrito de salida | Pagina 98
    * Observaciones: Según Tabla 2.1 - Distritos
@@ -1558,12 +1558,12 @@ export interface GCamSal {
    * E10.1 - E929 | Código de la ciudad de salida | Pagina 98
    * Observaciones: Según Tabla 2.2 – Ciudades
    */
-  cCiuSal?: CodigoCiudad;
+  cCiuSal: CodigoCiudad;
   /**
    * E10.1 - E930 | Descripción de la ciudad de salida | Pagina 98
    * Observaciones: Referente al campo E929
    */
-  dDesCiuSal?: DescripcionCodigoCiudad;
+  dDesCiuSal: DescripcionCodigoCiudad;
   /**
    * E10.1 - E931 | Teléfono del local de salida | Pagina 98
    */

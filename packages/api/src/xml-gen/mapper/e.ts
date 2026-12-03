@@ -85,10 +85,10 @@ import { asLiteral } from '../../sifen/types/union';
 import { descripcionCodigoCiudad } from '../../gen/ciudades';
 import { descripcionCodigoDepartamento } from '../../gen/departamentos';
 import { descripcionCodigoDistrito } from '../../gen/distritos';
-import { codigoMoneda } from '../../gen/monedas';
 import { descripcionCodigoPais } from '../../gen/paises';
 import {
   bigToFixedBetween,
+  descripcionMoneda,
   descripcionOtro,
   formatDate,
   optionalBigToFixed,
@@ -209,7 +209,7 @@ export function mapPagoContadoEntregaInicialToRaw(data: PagoContadoEntregaInicia
     ),
     dMonTiPag: data.montoTipoPago.toFixed(4),
     cMoneTiPag: monedaTipoPago,
-    dDMoneTiPag: codigoMoneda[monedaTipoPago],
+    dDMoneTiPag: descripcionMoneda(monedaTipoPago),
     dTiCamTiPag: optionalBigToFixed(data.tipoCambioTipoPago, 4),
     gPagTarCD: optionalMapper(mapPagoTarjetaCreditoDebitoToRaw, data.pagoTarjetaCreditoDebito),
     gPagCheq: optionalMapper(mapPagoChequeToRaw, data.pagoCheque)
@@ -262,7 +262,7 @@ export function mapCuotaToRaw(data: Cuota): GCuotas {
 
   return {
     cMoneCuo: monedaCuota,
-    dDMoneCuo: codigoMoneda[monedaCuota],
+    dDMoneCuo: descripcionMoneda(monedaCuota),
     dMonCuota: data.montoCuota.toFixed(4),
     dVencCuo: formatDate(data.vencimientoCuota, 'date')
   };
@@ -407,7 +407,7 @@ export function mapSectorEnergiaElectricaToRaw(data: SectorEnergiaElectrica): GG
 export function mapSectorSegurosToRaw(data: SectorSeguros): GGrupSeg {
   return {
     dCodEmpSeg: data.codigoEmpresaSeguros,
-    gGrupPolSeg: data.polizaSeguros?.map(mapPolizaSegurosToRaw)
+    gGrupPolSeg: data.polizaSeguros.map(mapPolizaSegurosToRaw)
   };
 }
 
@@ -484,15 +484,12 @@ export function mapLocalSalidaMercaderiasToRaw(data: LocalSalidaMercaderias): GC
     dComp1Sal: data.complementoDireccion1Salida,
     dComp2Sal: data.complementoDireccion2Salida,
     cDepSal: departamentoSalida,
-    dDesDepSal:
-      departamentoSalida !== undefined
-        ? descripcionCodigoDepartamento[departamentoSalida]
-        : undefined,
+    dDesDepSal: descripcionCodigoDepartamento[departamentoSalida],
     cDisSal: distritoSalida,
     dDesDisSal:
       distritoSalida !== undefined ? descripcionCodigoDistrito[distritoSalida] : undefined,
     cCiuSal: ciudadSalida,
-    dDesCiuSal: ciudadSalida !== undefined ? descripcionCodigoCiudad[ciudadSalida] : undefined,
+    dDesCiuSal: descripcionCodigoCiudad[ciudadSalida],
     dTelSal: data.telefonoLocalSalida
   };
 }

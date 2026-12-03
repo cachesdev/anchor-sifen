@@ -46,7 +46,8 @@ export interface Carga {
   unidadMedidaTotalVolumen?: LiteralUnion<UnidadMedida, number>;
   /**
    * G1 - G053 | dTotVolMerc | Total volumen de la mercadería | Pagina 107
-   * Observaciones: Corresponde al volumen total de ítems que se han informado
+   * Observaciones: Corresponde al volumen total de ítems que se han informado.
+   * Entero positivo: el XSD no admite decimales.
    */
   totalVolumenMercaderia?: number;
   /**
@@ -60,7 +61,8 @@ export interface Carga {
   unidadMedidaTotalPeso?: LiteralUnion<UnidadMedida, number>;
   /**
    * G1 - G056 | dTotPesMerc | Total peso de la mercadería | Pagina 107
-   * Observaciones: Corresponde al peso total de ítems que se han informado
+   * Observaciones: Corresponde al peso total de ítems que se han informado.
+   * Entero positivo: el XSD no admite decimales.
    */
   totalPesoMercaderia?: number;
   /**

@@ -1014,7 +1014,7 @@ export interface SectorSeguros {
   /**
    * E9.3.1 - EA790 | gGrupPolSeg | Grupo de póliza de seguros | Pagina 94
    */
-  polizaSeguros?: PolizaSeguros[];
+  polizaSeguros: PolizaSeguros[];
 }
 
 /**
@@ -1134,7 +1134,7 @@ export interface DatosAdicionalesUsoComercial {
   /**
    * E9.5 - E827 | dCodConDncp | Codigo de contratacion de la DNCP | Pagina 1 NT-20
    */
-  codigoContratacionDNCP?: number;
+  codigoContratacionDNCP?: string;
 }
 
 /**
@@ -1291,7 +1291,7 @@ export interface LocalSalidaMercaderias {
    * E10.1 - E925 | cDepSal | Código del departamento de salida | Pagina 98
    * Observaciones: Según XSD de Departamentos
    */
-  departamentoSalida?: LiteralUnion<CodigoDepartamento, number>;
+  departamentoSalida: LiteralUnion<CodigoDepartamento, number>;
   /**
    * E10.1 - E927 | cDisSal | Código del distrito de salida | Pagina 98
    * Observaciones: Según Tabla 2.1 - Distritos
@@ -1301,7 +1301,7 @@ export interface LocalSalidaMercaderias {
    * E10.1 - E929 | cCiuSal | Código de la ciudad de salida | Pagina 98
    * Observaciones: Según Tabla 2.2 – Ciudades
    */
-  ciudadSalida?: LiteralUnion<CodigoCiudad, number>;
+  ciudadSalida: LiteralUnion<CodigoCiudad, number>;
   /**
    * E10.1 - E931 | dTelSal | Teléfono del local de salida | Pagina 98
    */

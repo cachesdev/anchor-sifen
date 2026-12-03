@@ -108,7 +108,7 @@ export interface GOpeCom {
    * D1 - D016 | Descripción de la moneda de la operación | Pagina 67
    * Observaciones: Referente al campo D015
    */
-  dDesMoneOpe: DescripcionCodigoMoneda;
+  dDesMoneOpe: LiteralUnion<DescripcionCodigoMoneda, string>;
   /**
    * D1 - D017 | Condición del tipo de cambio | Pagina 67
    *

@@ -1,5 +1,6 @@
 /**
- * Codigos de Moneda ISO 4217 en base a Monedas_v150.xsd.
+ * Descripción de cada código de moneda ISO 4217, en base a Monedas_v150.xsd.
+ * Los campos de moneda, como `monedaOperacion`, reciben el código: 'PYG'.
  */
 import type { ValueOf } from 'type-fest';
 
