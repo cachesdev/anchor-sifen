@@ -12,4 +12,4 @@ Use the default canonical triage label vocabulary (`needs-triage`, `needs-info`,
 
 ### Domain docs
 
-This is a multi-context monorepo; start with root `CONTEXT-MAP.md` and then read the relevant package context and ADRs. See `docs/agents/domain.md`.
+This is a multi-context monorepo; start with root `CONTEXT-MAP.md` and then read the relevant package context. See `docs/agents/domain.md`.
