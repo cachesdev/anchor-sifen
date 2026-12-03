@@ -65,6 +65,10 @@ describe('xml-gen — cdc', () => {
       expect(cdc.slice(25, 33)).toBe('20250117');
     });
 
+    it('descarta el dígito verificador del RUC del emisor', () => {
+      expect(generateCDC({ ...validCDC, rucEmisor: '80016096-7' })).toBe(validCDCString);
+    });
+
     it('calcula correctamente el DV', () => {
       const cdc = generateCDC({
         tipoDocumento: 1,

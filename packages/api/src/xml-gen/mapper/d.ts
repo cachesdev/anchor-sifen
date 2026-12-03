@@ -21,9 +21,8 @@ import { asLiteral } from '../../sifen/types/union';
 import { descripcionCodigoCiudad } from '../../gen/ciudades';
 import { descripcionCodigoDepartamento } from '../../gen/departamentos';
 import { descripcionCodigoDistrito } from '../../gen/distritos';
-import { codigoMoneda } from '../../gen/monedas';
 import { descripcionCodigoPais } from '../../gen/paises';
-import { descripcionOtro, optionalBigToFixed, optionalMapper } from './helpers';
+import { descripcionMoneda, descripcionOtro, optionalBigToFixed, optionalMapper } from './helpers';
 import { extraerRuc } from '../ruc';
 
 export function mapObligacionAfectadaToRaw(data: ObligacionesAfectadas): GOblAfe {
@@ -47,7 +46,7 @@ export function mapOperacionComercialToRaw(data: OperacionComercial): GOpeCom {
     iTImp: tipoImpuestoAfectado,
     dDesTImp: descripcionTipoImpuestoAfectado[tipoImpuestoAfectado],
     cMoneOpe: monedaOperacion,
-    dDesMoneOpe: codigoMoneda[monedaOperacion],
+    dDesMoneOpe: descripcionMoneda(monedaOperacion),
     dCondTiCam: asLiteral(data.condicionTipoCambio),
     dTiCam: optionalBigToFixed(data.tipoCambioOperacion, 4),
     iCondAnt: condicionAnticipo,

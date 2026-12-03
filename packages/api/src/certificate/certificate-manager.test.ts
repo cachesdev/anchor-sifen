@@ -72,7 +72,7 @@ describe('certificate', () => {
       expect(extractCI(expected.certificate)).toBe('CI1234567');
     });
 
-    it('lanza si no hay CI en el certificado', () => {
+    it('retorna undefined si el certificado no trae CI', () => {
       const keys = forge.pki.rsa.generateKeyPair(512);
       const cert = forge.pki.createCertificate();
       cert.publicKey = keys.publicKey;
@@ -81,7 +81,7 @@ describe('certificate', () => {
       cert.setSubject([{ name: 'commonName', value: 'No CI' }]);
       cert.setIssuer([{ name: 'commonName', value: 'No CI' }]);
       cert.sign(keys.privateKey);
-      expect(() => extractCI(cert)).toThrow(CertError);
+      expect(extractCI(cert)).toBeUndefined();
     });
   });
 

@@ -15,7 +15,8 @@ import {
   unidadMedida,
   formaAfectacionTributariaIVA,
   codigoPais,
-  codigoMoneda,
+  tipoPago,
+  tipoTransaccion,
   codigoDepartamento,
   codigoCiudad
 } from './index';
@@ -42,7 +43,7 @@ export async function emitirFacturaElectronica() {
   const api = new SifenAPI({
     environment: 'test',
     certificateSource: createDummyPKCS12Source(),
-    idCSC: '1',
+    idCSC: '0001',
     csc: 'ABCD0000000000000000000000000000'
   });
 
@@ -55,14 +56,15 @@ export async function emitirFacturaElectronica() {
       numeroTimbrado: 14444440,
       establecimiento: 1,
       puntoExpedicion: 1,
-      numeroDocumento: 10014528,
+      numeroDocumento: 14528,
       fechaInicioVigencia: new Date('2024-12-01')
     },
     datosGeneralesOperacion: {
       fechaEmisionDE: new Date('2025-01-17T12:00:00-03:00'),
       operacionComercial: {
+        tipoTransaccion: tipoTransaccion.PrestacionServicios,
         tipoImpuestoAfectado: tipoImpuestoAfectado.IVA,
-        monedaOperacion: codigoMoneda.PYG
+        monedaOperacion: 'PYG'
       },
       emisor: {
         rucEmisor: '80012345-1',
@@ -95,7 +97,10 @@ export async function emitirFacturaElectronica() {
         indicadorPresencia: indicadorPresencia.OperacionPresencial
       },
       condicionOperacion: {
-        condicionOperacion: condicionOperacionEnum.Contado
+        condicionOperacion: condicionOperacionEnum.Contado,
+        pagoContadoEntregaInicial: [
+          { tipoPago: tipoPago.Efectivo, montoTipoPago: 500000, monedaTipoPago: 'PYG' }
+        ]
       },
       itemsOperacion: [
         {
@@ -113,7 +118,7 @@ export async function emitirFacturaElectronica() {
           },
           ivaItem: {
             formaAfectacionTributariaIVA: formaAfectacionTributariaIVA.Gravado,
-            proporcionGravadaIva: 0,
+            proporcionGravadaIva: 100,
             tasaIva: 10
           }
         }
@@ -144,7 +149,7 @@ export async function emitirLote(xmls: string[]) {
   const api = new SifenAPI({
     environment: 'test',
     certificateSource: createDummyPKCS12Source(),
-    idCSC: '1',
+    idCSC: '0001',
     csc: 'ABCD0000000000000000000000000000'
   });
 
@@ -166,7 +171,7 @@ export async function consultarRUC() {
   const api = new SifenAPI({
     environment: 'test',
     certificateSource: createDummyPKCS12Source(),
-    idCSC: '1',
+    idCSC: '0001',
     csc: 'ABCD0000000000000000000000000000'
   });
 
@@ -179,7 +184,7 @@ export async function consultarDE(cdc: string) {
   const api = new SifenAPI({
     environment: 'test',
     certificateSource: createDummyPKCS12Source(),
-    idCSC: '1',
+    idCSC: '0001',
     csc: 'ABCD0000000000000000000000000000'
   });
 
@@ -192,7 +197,7 @@ export async function enviarEvento(cdc: string) {
   const api = new SifenAPI({
     environment: 'test',
     certificateSource: createDummyPKCS12Source(),
-    idCSC: '1',
+    idCSC: '0001',
     csc: 'ABCD0000000000000000000000000000'
   });
 

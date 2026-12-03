@@ -99,6 +99,12 @@ describe('qr', () => {
       }
     });
 
+    it('completa IdCSC a 4 digitos con ceros a la izquierda', () => {
+      const result = getQRUrl(makeSignedXml(), '1', 'testCSC', 'test');
+      if (!result.success) throw result.error;
+      expect(result.value).toContain('IdCSC=0001&');
+    });
+
     it('usa la URL de produccion cuando env=prod', () => {
       const result = getQRUrl(makeSignedXml(), '0001', 'testCSC', 'prod');
       if (result.success) {

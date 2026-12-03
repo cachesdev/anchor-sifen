@@ -50,10 +50,12 @@ export function parseEvento(raw: unknown): Result<SIFENEventoResponse, SifenErro
   }
 
   const resultado = resultados[0]!;
+  // "Aprobado con observación" (p. ej. 4103) registra el evento y trae su protocolo.
+  const aprobado = resultado.dEstRes.startsWith('Aprobado');
   const firstFail = resultado.gResProc.find(
     (validacion) => !tieneCodigoEventoRegistrado(validacion)
   );
-  if (firstFail) {
+  if (firstFail && !aprobado) {
     return Err(failSifen(firstFail.dCodRes, firstFail.dMsgRes, raw));
   }
 

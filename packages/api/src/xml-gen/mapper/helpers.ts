@@ -1,6 +1,7 @@
 import type { Big } from 'big.js';
 import { DateTime } from 'luxon';
 import type { LiteralUnion } from 'type-fest';
+import { codigoMoneda, type CodigoMoneda } from '../../gen/monedas';
 
 const MS_POR_DIA = 24 * 60 * 60 * 1000;
 
@@ -68,6 +69,11 @@ export function descripcionOtro<Descripcion extends string>(
   descripcionTabla: Descripcion
 ): LiteralUnion<Descripcion, string> {
   return esOtro && descripcionEmisor !== undefined ? descripcionEmisor : descripcionTabla;
+}
+
+/** D016, E610 y E654: el XSD admite hasta 20 caracteres en la descripción de la moneda. */
+export function descripcionMoneda(codigo: CodigoMoneda): string {
+  return codigoMoneda[codigo].slice(0, 20);
 }
 
 export function optionalMapper<T, R>(mapper: (value: T) => R, value: T | undefined): R | undefined {

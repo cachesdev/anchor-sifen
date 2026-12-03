@@ -25,6 +25,15 @@ describe('SOAP — parseConsultaLote', () => {
     }
   });
 
+  it('informa el codigo de un lote en procesamiento aunque dFecProc venga vacio', () => {
+    const raw = { dFecProc: '', dCodResLot: '0361', dMsgResLot: 'Lote en procesamiento' };
+
+    const result = parseConsultaLote(raw);
+
+    expect(result.success).toBe(false);
+    if (!result.success) expect(result.error.sifenCodigo).toBe('0361');
+  });
+
   it('normaliza gResProcLote y gResProc individuales a arrays', () => {
     const raw = {
       dFecProc: '2026-05-15T10:30:00',

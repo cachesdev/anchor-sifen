@@ -51,7 +51,8 @@ for (const { code } of entries) {
 const lines: string[] = [];
 
 lines.push('/**');
-lines.push(' * Codigos de Moneda ISO 4217 en base a Monedas_v150.xsd.');
+lines.push(' * Descripción de cada código de moneda ISO 4217, en base a Monedas_v150.xsd.');
+lines.push(" * Los campos de moneda, como `monedaOperacion`, reciben el código: 'PYG'.");
 lines.push(' */');
 lines.push("import type { ValueOf } from 'type-fest';");
 lines.push('');

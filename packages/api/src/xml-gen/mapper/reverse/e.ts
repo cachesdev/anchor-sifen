@@ -299,7 +299,7 @@ export function mapGGrupEnerToClean(data: GGrupEner): SectorEnergiaElectrica {
 export function mapGGrupSegToClean(data: GGrupSeg): SectorSeguros {
   return {
     codigoEmpresaSeguros: data.dCodEmpSeg,
-    polizaSeguros: data.gGrupPolSeg?.map(mapGGrupPolSegToClean)
+    polizaSeguros: data.gGrupPolSeg.map(mapGGrupPolSegToClean)
   };
 }
 

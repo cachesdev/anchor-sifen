@@ -19,8 +19,8 @@ export interface CertificateData {
   certificate: forge.pki.Certificate;
   /** Objeto llave privada */
   privateKey: forge.pki.PrivateKey;
-  /** CI del sujeto */
-  ci: string;
+  /** CI del sujeto. Un certificado de persona jurídica puede traer solo el RUC. */
+  ci?: string;
 }
 
 /**
@@ -213,7 +213,7 @@ export function pemToBase64(pem: string): string {
  * sujeto, con prefijo CI. Verifica Subject y la extension SubjectAlternativeName
  * como alternativa.
  */
-export function extractCI(cert: forge.pki.Certificate): string {
+export function extractCI(cert: forge.pki.Certificate): string | undefined {
   const serialNumberAttr = cert.subject.attributes.find(
     (attr) => attr.shortName === 'serialNumber' || attr.type === '2.5.4.5'
   );
@@ -231,5 +231,5 @@ export function extractCI(cert: forge.pki.Certificate): string {
     if (match) return match.value as string;
   }
 
-  throw new CertError({ details: 'CI no encontrado en certificado.' });
+  return undefined;
 }

@@ -42,6 +42,26 @@ describe('SOAP — parseEvento', () => {
     if (result.success) expect(result.value.numeroTransaccion).toBe('1234567890');
   });
 
+  it('retorna Ok si el evento fue aprobado con observación', () => {
+    const raw = {
+      dFecProc: '2024-06-15T10:30:00',
+      gResProcEVe: {
+        id: '1',
+        dEstRes: 'Aprobado con observación',
+        dProtAut: 1234567890,
+        gResProc: [{ dCodRes: '4103', dMsgRes: 'Evento registrado fuera de plazo' }]
+      }
+    };
+
+    const result = parseEvento(raw);
+
+    if (!result.success) throw result.error;
+    expect(result.value.numeroTransaccion).toBe('1234567890');
+    expect(result.value.validaciones).toEqual([
+      { codigo: '4103', mensaje: 'Evento registrado fuera de plazo' }
+    ]);
+  });
+
   it('retorna Err si el evento no tiene codigo 0600', () => {
     const raw = {
       dFecProc: '2024-06-15T10:30:00',
