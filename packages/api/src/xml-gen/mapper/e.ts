@@ -294,7 +294,8 @@ export function mapValorRestaItemToRaw(data: ValorRestaItem): GValorRestaItem {
   return {
     dDescItem: optionalBigToFixed(data.descuentoParticularItem, 8),
     dPorcDesIt: optionalBigToFixed(data.porcentajeDescuentoItem, 8),
-    dDescGloItem: optionalBigToFixed(data.descuentoGlobalItem, 8),
+    // Con descuento global, SIFEN exige EA004 en cada ítem, aunque sea cero (error 1860).
+    dDescGloItem: optionalBigToFixed(data.descuentoGlobalItem, 8, { keepZero: true }),
     dAntPreUniIt: optionalBigToFixed(data.anticipoParticularItem, 8, { keepZero: true }),
     dAntGloPreUniIt: optionalBigToFixed(data.anticipoGlobalItem, 8, { keepZero: true }),
     dTotOpeItem: data.valorTotalOperacionItem.toFixed(8),

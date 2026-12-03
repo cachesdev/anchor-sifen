@@ -37,7 +37,7 @@ function normalizeItem(
   vi.totalBrutoOperacionItem = toBig(0);
   const vr = vi.valorRestaItem;
   vr.descuentoParticularItem = toOptionalBig(vr.descuentoParticularItem);
-  vr.descuentoGlobalItem = toBig(0);
+  vr.descuentoGlobalItem = undefined;
   vr.anticipoParticularItem = toOptionalBig(vr.anticipoParticularItem);
   vr.anticipoGlobalItem = toOptionalBig(vr.anticipoGlobalItem);
   vr.porcentajeDescuentoItem = toBig(0);

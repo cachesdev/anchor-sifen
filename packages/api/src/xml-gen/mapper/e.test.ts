@@ -188,14 +188,12 @@ describe('mapper — e', () => {
     it('omite campos de descuento cuando son cero', () => {
       const input = createValorRestaItem({
         descuentoParticularItem: new Big(0),
-        descuentoGlobalItem: new Big(0),
         porcentajeDescuentoItem: new Big(0),
         valorTotalOperacionItem: new Big(100000)
       });
       const result = mapValorRestaItemToRaw(input);
       expect(result.dDescItem).toBeUndefined();
       expect(result.dPorcDesIt).toBeUndefined();
-      expect(result.dDescGloItem).toBeUndefined();
       expect(result.dTotOpeItem).toBe('100000.00000000');
     });
 
