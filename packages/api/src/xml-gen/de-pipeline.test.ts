@@ -127,6 +127,36 @@ describe('xml-gen — de-pipeline', () => {
     expect(Number.parseFloat(sub.dTotGralOpe)).toBeGreaterThan(0);
   });
 
+  it('informa dDescGloItem en cada ítem con descuento global, aunque sea cero', () => {
+    const input = createFacturaElectronicaInput();
+    input.datosEspecificosPorTipoDE.itemsOperacion = [0, 900000].map((precioUnitario) => {
+      const item = createItemOperacion_Input();
+      item.cantidadProductoServicio = 1;
+      item.valorItem.precioUnitario = precioUnitario;
+      return item;
+    });
+    input.subtotalesTotales = { porcentajeDescuentoGlobal: 10 };
+
+    const result = prepareDE(input, facturaElectronicaSchema, 'FacturaElectronica');
+    if (!result.success) throw result.error;
+
+    const descuentos = result.value.raw.gDtipDE.gCamItem!.map(
+      (item) => item.gValorItem!.gValorRestaItem.dDescGloItem
+    );
+    expect(descuentos).toEqual(['0.00000000', '90000.00000000']);
+  });
+
+  it('omite dDescGloItem sin descuento global', () => {
+    const input = createFacturaElectronicaInput();
+
+    const result = prepareDE(input, facturaElectronicaSchema, 'FacturaElectronica');
+    if (!result.success) throw result.error;
+
+    for (const item of result.value.raw.gDtipDE.gCamItem!) {
+      expect(item.gValorItem!.gValorRestaItem.dDescGloItem).toBeUndefined();
+    }
+  });
+
   it('retorna Err de negocio si AFE usa moneda distinta a PYG antes del mapeo XML', () => {
     const input = createAutofacturaElectronicaInput({ monedaOperacion: 'USD' });
     const result = prepareDE(input, autofacturaElectronicaSchema, 'AutofacturaElectronica');

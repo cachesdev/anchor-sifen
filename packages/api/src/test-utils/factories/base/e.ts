@@ -186,7 +186,7 @@ export function createValorRestaItem(overrides?: Partial<ValorRestaItem>): Valor
   return {
     descuentoParticularItem: money(0),
     porcentajeDescuentoItem: money(0),
-    descuentoGlobalItem: money(0),
+    descuentoGlobalItem: undefined,
     anticipoParticularItem: money(0),
     anticipoGlobalItem: money(0),
     valorTotalOperacionItem: money(

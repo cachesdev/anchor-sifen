@@ -384,7 +384,7 @@ describe('derive - item', () => {
       });
       applyDescuentoGlobalDerivedFields(de);
       const item = de.datosEspecificosPorTipoDE.itemsOperacion![0]!;
-      expect(item.valorItem!.valorRestaItem.descuentoGlobalItem!.eq(0)).toBe(true);
+      expect(item.valorItem!.valorRestaItem.descuentoGlobalItem).toBeUndefined();
     });
 
     it('F010=10% con EA008 estandar: el descuento se aplica', () => {

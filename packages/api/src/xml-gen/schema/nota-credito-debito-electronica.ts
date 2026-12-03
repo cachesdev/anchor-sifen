@@ -36,7 +36,7 @@ function normalizeItem(
 
   const valorResta = valorItem.valorRestaItem;
   valorResta.descuentoParticularItem = toOptionalBig(valorResta.descuentoParticularItem);
-  valorResta.descuentoGlobalItem = toBig(0);
+  valorResta.descuentoGlobalItem = undefined;
   valorResta.anticipoParticularItem = toOptionalBig(valorResta.anticipoParticularItem);
   valorResta.anticipoGlobalItem = toOptionalBig(valorResta.anticipoGlobalItem);
   valorResta.porcentajeDescuentoItem = toBig(0);
